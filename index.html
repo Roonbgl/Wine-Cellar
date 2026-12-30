@@ -251,6 +251,7 @@
         font-size: 14px;
         font-weight: 600;
         position: relative;
+        white-space: nowrap;
       }
       .tab.active {
         color: var(--wine);
@@ -524,6 +525,8 @@
         align-items: center;
         justify-content: center;
         padding: 18px;
+        overflow-y: auto;
+        -webkit-overflow-scrolling: touch;
       }
       .overlay.show {
         display: flex;
@@ -533,7 +536,9 @@
         border-radius: 14px;
         width: min(790px, 100%);
         max-height: 92vh;
+        max-height: 92dvh;
         overflow: auto;
+        -webkit-overflow-scrolling: touch;
         box-shadow: 0 25px 80px #0003;
       }
       .panel-head {
@@ -1719,6 +1724,13 @@
         }
       }
       @media (max-width: 620px) {
+        .overlay {
+          align-items: flex-start;
+          padding: 12px;
+        }
+        .panel {
+          max-height: calc(100dvh - 24px);
+        }
         .cellar-room {
           padding: 50px 22px 28px;
           border-radius: 190px 190px 14px 14px;
@@ -1776,7 +1788,20 @@
           gap: 13px;
         }
         .tabs {
-          gap: 18px;
+          gap: 14px;
+          overflow-x: auto;
+          scrollbar-width: none;
+          -webkit-overflow-scrolling: touch;
+          padding-bottom: 8px;
+        }
+        .tabs::-webkit-scrollbar {
+          display: none;
+        }
+        .tab {
+          font-size: 13px;
+        }
+        .tab.active:after {
+          bottom: -2px;
         }
         .tools {
           width: 100%;
@@ -2464,7 +2489,7 @@
         }
         document.getElementById("detailPanel").innerHTML =
           `<div class="panel-head"><div><div class="eyebrow">Cellar slot · ${escapeHtml(code)}</div><h2>${items.length} wines in ${escapeHtml(code)}</h2></div><button class="close" onclick="closeOverlay('detailOverlay')">×</button></div><div class="detail"><div class="personal-list">${items.map((w) => `<button type="button" class="unmapped-chip" style="width:100%;justify-content:space-between;padding:12px 14px" onclick="showDetail('${w.id}')"><span style="display:flex;align-items:center;gap:10px"><i class="w-dot ${status(w)}"></i><span style="text-align:left"><strong style="display:block;font-size:13px">${escapeHtml(w.name)}</strong><span>${escapeHtml(w.vintage || "NV")} · ${escapeHtml(w.winery)}</span></span></span><span>${w.quantity} btl &nbsp;›</span></button>`).join("")}</div></div><div class="panel-actions"><button class="btn" onclick="openAddAt('${code}')">＋ Add another wine</button><button class="btn primary" onclick="closeOverlay('detailOverlay')">Done</button></div>`;
-        document.getElementById("detailOverlay").classList.add("show");
+        openOverlay("detailOverlay");
       }
       function showFloorModal() {
         const items = [...lastFloorItems].sort((a, b) =>
@@ -2484,7 +2509,7 @@
         );
         document.getElementById("detailPanel").innerHTML =
           `<div class="panel-head"><div><div class="eyebrow">Open storage · ${totalBottles} ${totalBottles === 1 ? "bottle" : "bottles"}</div><h2>Floor</h2></div><button class="close" onclick="closeOverlay('detailOverlay')">×</button></div><div class="detail">${body}</div><div class="panel-actions"><button class="btn" onclick="openAddAt('Floor')">＋ Add to floor</button><button class="btn primary" onclick="closeOverlay('detailOverlay')">Done</button></div>`;
-        document.getElementById("detailOverlay").classList.add("show");
+        openOverlay("detailOverlay");
       }
       function renderRackMap(q) {
         const slots = new Map(),
@@ -2828,10 +2853,22 @@
           notes = tastings.filter((t) => String(t.wineId) === String(w.id));
         document.getElementById("detailPanel").innerHTML =
           `<div class="panel-head"><div><div class="eyebrow">Cellar record · ${escapeHtml(w.vintage || "NV")}</div><h2>${escapeHtml(w.name)}</h2></div><button class="close" onclick="closeOverlay('detailOverlay')">×</button></div><div class="detail"><div class="detail-title"><i class="bottle ${w.color}"></i><div><h3>${escapeHtml(w.winery)}</h3><div class="producer">${escapeHtml(w.type)} · ${escapeHtml(w.country)}</div></div></div><div class="detail-grid"><div><div class="field-label">Vintage</div><div class="field-value">${escapeHtml(w.vintage || "Non-vintage")}</div></div><div><div class="field-label">Quantity</div><div class="field-value">${w.quantity} bottles</div></div><div><div class="field-label">Price</div><div class="field-value">${priceRating(w.value)}</div></div><div><div class="field-label">Wine type</div><div class="field-value">${escapeHtml(w.type)}</div></div><div><div class="field-label">Region / appellation</div><div class="field-value">${escapeHtml(w.region || "—")}</div></div><div><div class="field-label">Country</div><div class="field-value">${escapeHtml(w.country || "—")}</div></div><div><div class="field-label">Source</div><div class="field-value">${escapeHtml(w.source || "—")}</div></div><div><div class="field-label">Cellar location</div><div class="field-value">${locationText(w)}</div></div></div><div class="drinking ${s}"><i class="w-dot ${s}"></i><div><strong>Drinking window &nbsp; ${fmtDate(w.start)} — ${fmtDate(w.end)}</strong><br><span>${s === "green" ? "Within its drinking window" : s === "yellow" ? "Approaching the end of its window" : "Past the recommended drinking window"}</span></div></div><div class="notes-block"><h4>Critics’ tasting notes</h4><p>${escapeHtml(w.critics || "No critics notes recorded.")}</p></div><div class="notes-block"><h4>Personal drinking notes ${notes.length ? `<span style="font-weight:400;color:#999">· ${notes.length}</span>` : ""}</h4>${notes.length ? `<div class="personal-list">${notes.map((t) => `<div class="personal-note">${t.note ? escapeHtml(t.note) : '<em style="color:var(--muted)">No written note</em>'}<small>${t.reviewer ? `${escapeHtml(t.reviewer)} · ` : ""}${escapeHtml(t.date)} · ${t.stars ? "★".repeat(t.stars) : "Not rated"}${t.buyAgain ? " · Buy again" : ""}</small></div>`).join("")}</div>` : `<p>No personal notes yet. Add one after opening a bottle.</p>`}</div></div><div class="panel-actions"><div style="display:flex;align-items:center;gap:9px"><button class="btn" onclick="openEdit('${w.id}')">Edit wine</button><button class="btn" onclick="openTasting()">＋ Add drinking note</button></div><button class="btn primary" onclick="closeOverlay('detailOverlay')">Done</button></div>`;
-        document.getElementById("detailOverlay").classList.add("show");
+        openOverlay("detailOverlay");
+      }
+      function openOverlay(id) {
+        const el = document.getElementById(id);
+        if (!el) return;
+        el.classList.add("show");
+        el.scrollTop = 0;
+        const panel = el.querySelector(".panel");
+        if (panel) panel.scrollTop = 0;
+        document.body.style.overflow = "hidden";
       }
       function closeOverlay(id) {
-        document.getElementById(id).classList.remove("show");
+        document.getElementById(id)?.classList.remove("show");
+        if (!document.querySelector(".overlay.show")) {
+          document.body.style.overflow = "";
+        }
       }
       function outsideClose(e, id) {
         if (e.target.id === id) closeOverlay(id);
@@ -2844,7 +2881,7 @@
           "Add a wine";
         document.querySelector("#addForm button.primary").textContent =
           "Save wine";
-        document.getElementById("addOverlay").classList.add("show");
+        openOverlay("addOverlay");
       }
       function openEdit(id) {
         const w = wines.find((x) => String(x.id) === String(id));
@@ -2872,7 +2909,7 @@
           "Edit wine";
         document.querySelector("#addForm button.primary").textContent =
           "Save changes";
-        document.getElementById("addOverlay").classList.add("show");
+        openOverlay("addOverlay");
       }
       function scanLabel(e) {
         let f = e.target.files[0];
@@ -2980,7 +3017,7 @@
           document.getElementById("wineTable").value = cfg.wineTable;
           document.getElementById("tastingTable").value = cfg.tastingTable;
         }
-        document.getElementById("settingsOverlay").classList.add("show");
+        openOverlay("settingsOverlay");
       }
       async function connect() {
         let url = document
