@@ -2011,6 +2011,8 @@
               <option value="country">Country</option>
 
               <option value="region">Region</option>
+
+              <option value="buyAgain">Buy Again</option>
             </select>
           </div>
         </div>
@@ -2706,7 +2708,12 @@
             })[c],
         );
       }
+      function clearBuyAgainSelection() {
+        const sort = document.getElementById("sort");
+        if (sort.value === "buyAgain") sort.value = "winery";
+      }
       function toggleStatFilter(target) {
+        clearBuyAgainSelection();
         if (filter === "map") {
           statFilter = statFilter === target ? "" : target;
           render();
@@ -2734,8 +2741,9 @@
         let q = document.getElementById("search").value.toLowerCase(),
           arr = [...wines];
         const sortEl = document.getElementById("sort");
+        const buyAgainView = sortEl.value === "buyAgain";
         if (sortEl) sortEl.style.display = filter === "map" ? "none" : "";
-        const activeStat = filter === "map" ? statFilter : filter;
+        const activeStat = buyAgainView ? "" : filter === "map" ? statFilter : filter;
         document
           .getElementById("readyBtn")
           ?.classList.toggle("active", activeStat === "ready");
@@ -2770,7 +2778,14 @@
           renderRackMap(q);
           return;
         }
-        if (filter === "cellar")
+        if (buyAgainView) {
+          const buyAgainWineIds = new Set(
+            tastings.filter((tasting) => tasting.buyAgain === true).map((tasting) => String(tasting.wineId)),
+          );
+          arr = arr.filter(
+            (wine) => Number(wine.quantity) === 0 && buyAgainWineIds.has(String(wine.id)),
+          );
+        } else if (filter === "cellar")
           arr = arr.filter(
             (w) =>
               Number(w.quantity) >= 1 &&
@@ -2779,23 +2794,23 @@
                 String(w.location2 || "").trim()
               ),
           );
-        if (filter === "history")
+        if (!buyAgainView && filter === "history")
           arr = arr.filter(
             (w) =>
               w.quantity <= 0 ||
               tastings.some((t) => String(t.wineId) === String(w.id)),
           );
-        if (filter === "ready")
+        if (!buyAgainView && filter === "ready")
           arr = arr.filter((w) => w.quantity > 0 && status(w) === "green");
-        if (filter === "past")
+        if (!buyAgainView && filter === "past")
           arr = arr.filter((w) => w.quantity > 0 && status(w) === "red");
-        if (filter === "soon") arr = arr.filter(isDrinkSoon);
+        if (!buyAgainView && filter === "soon") arr = arr.filter(isDrinkSoon);
         arr = arr.filter((w) =>
           `${w.winery} ${w.name} ${w.region} ${w.country} ${w.type} ${w.color}`
             .toLowerCase()
             .includes(q),
         );
-        let key = document.getElementById("sort").value;
+        let key = buyAgainView ? "winery" : sortEl.value;
         arr.sort((a, b) =>
           String(key === "end" ? a.end : a[key] || "").localeCompare(
             String(key === "end" ? b.end : b[key] || ""),
@@ -2805,7 +2820,9 @@
         );
         const l = document.getElementById("list"),
           emptyMsg =
-            filter === "ready"
+            buyAgainView
+              ? "No wines to buy again with zero bottles remaining."
+              : filter === "ready"
               ? "No wines ready to enjoy."
               : filter === "past"
                 ? "No wines past their drinking window."
@@ -2817,7 +2834,9 @@
             ? `<div class="empty-state">${emptyMsg}</div>`
             : `<div class="table-wrap"><table><thead><tr><th>Wine</th><th>Type</th><th>Region</th><th>In cellar</th><th>Drinking window</th><th>Location</th><th></th></tr></thead><tbody>${arr.map(row).join("")}</tbody></table></div><div class="mobile-list">${arr.map(mobileRow).join("")}</div>`;
         const suffix =
-          filter === "ready"
+          buyAgainView
+            ? " to buy again"
+            : filter === "ready"
             ? " ready to enjoy"
             : filter === "past"
               ? " past their drinking window"
@@ -2841,6 +2860,7 @@
             document.querySelector(".tab.active")?.classList.remove("active");
             t.classList.add("active");
             filter = t.dataset.filter;
+            clearBuyAgainSelection();
             statFilter = "";
             render();
           }),
