@@ -1,329 +1,3137 @@
-<!DOCTYPE html>
+<!doctype html>
 
 <html lang="en">
-<head>
-<meta charset="utf-8">
-  <meta name="viewport" content="width=device-width,initial-scale=1">
-  <meta name="theme-color" content="#f6f4ef">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="theme-color" content="#f6f4ef" />
 
-  <title>Cellar — Wine collection</title>
-  <style type="text/css">
-@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap');
-  :root{--ink:#252622;--muted:#85867f;--line:#e9e7e1;--paper:#f6f4ef;--white:#fff;--wine:#752c3b;--wine2:#9e5260;--sage:#66836b;--gold:#bc9551;--shadow:0 10px 35px #2828200c}*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:14px 'DM Sans',sans-serif}button,input,select,textarea{font:inherit;color:inherit}button{cursor:pointer} .app{min-height:100vh}.topbar{height:70px;padding:0 5.2vw;display:flex;align-items:center;justify-content:space-between;background:#fbfaf7;border-bottom:1px solid var(--line);position:sticky;top:0;z-index:5}.brand{display:flex;align-items:center;gap:12px;font:600 19px 'Playfair Display',serif;letter-spacing:.2px}.brand-mark{width:32px;height:32px;background:var(--wine);border-radius:50% 50% 50% 4px;transform:rotate(-45deg);display:grid;place-items:center;color:#fff;font:600 15px 'Playfair Display',serif}.brand-mark span{transform:rotate(45deg)}.top-right{display:flex;align-items:center;gap:20px}.sync{font-size:12px;color:var(--muted);display:flex;gap:8px;align-items:center}.dot{width:7px;height:7px;background:#b0a271;border-radius:50%}.user{width:34px;height:34px;border-radius:50%;background:#e8e1d8;display:grid;place-items:center;color:#715c4d;font-weight:600}.layout{max-width:1320px;margin:auto;padding:42px 34px 70px}.heading{display:flex;justify-content:space-between;align-items:end;margin-bottom:27px}.eyebrow{text-transform:uppercase;letter-spacing:1.8px;font-size:10px;color:var(--wine);font-weight:700;margin-bottom:9px}.heading h1{font:500 37px 'Playfair Display',serif;margin:0;letter-spacing:-.7px}.heading p{color:var(--muted);margin:9px 0 0}.actions{display:flex;gap:10px}.btn{border:1px solid var(--line);background:#fff;border-radius:8px;padding:11px 16px;font-weight:600;font-size:12px;display:inline-flex;align-items:center;gap:8px;transition:.15s}.btn:hover{transform:translateY(-1px);box-shadow:var(--shadow)}.btn.primary{background:var(--wine);border-color:var(--wine);color:#fff}.btn.quiet{background:transparent}.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:13px;margin-bottom:25px}.stat{background:#fff;border:1px solid var(--line);border-radius:10px;padding:16px 18px;display:flex;align-items:center;justify-content:space-between}.stat-btn{width:100%;text-align:left;transition:.15s}.stat-btn:hover{border-color:#d8cfc9;transform:translateY(-1px);box-shadow:var(--shadow)}.stat-btn.active{border-color:var(--wine);background:#fcf6f6;box-shadow:var(--shadow)}.stat label{color:var(--muted);font-size:11px}.stat-btn label{cursor:pointer}.stat strong{display:block;font:500 23px 'Playfair Display',serif;margin-top:5px}.stat-icon{width:35px;height:35px;border-radius:50%;display:grid;place-items:center;background:#f5f0ed;color:var(--wine);font-size:17px}.empty-state{background:#fff;border:1px solid var(--line);border-radius:11px;padding:34px 20px;text-align:center;color:var(--muted);font-size:13px;box-shadow:var(--shadow)}.toolbar{display:flex;justify-content:space-between;align-items:center;margin:0 0 13px}.tabs{display:flex;gap:20px;align-items:center}.tab{border:0;background:none;padding:8px 0;color:var(--muted);font-size:12px;font-weight:600;position:relative}.tab.active{color:var(--wine)}.tab.active:after{content:'';height:2px;background:var(--wine);position:absolute;bottom:-7px;left:0;right:0}.tools{display:flex;gap:9px}.search{position:relative}.search input{width:220px;background:#fff;border:1px solid var(--line);border-radius:7px;padding:10px 12px 10px 34px;outline:none}.search:before{content:'⌕';position:absolute;left:12px;top:6px;font-size:20px;color:var(--muted)}select{border:1px solid var(--line);background:#fff;border-radius:7px;padding:10px 30px 10px 11px;font-size:12px;outline:none}.table-wrap{background:#fff;border:1px solid var(--line);border-radius:11px;overflow:hidden;box-shadow:var(--shadow)}table{width:100%;border-collapse:collapse;text-align:left}th{font-size:10px;color:#888980;text-transform:uppercase;letter-spacing:.9px;font-weight:700;padding:14px 17px;border-bottom:1px solid var(--line);background:#fcfbf9}td{padding:13px 17px;border-bottom:1px solid #f0eee9;vertical-align:middle}tbody tr{cursor:pointer;transition:background .12s}tbody tr:hover{background:#fbf8f5}tbody tr:last-child td{border-bottom:0}.winecell{display:flex;align-items:center;gap:12px;min-width:235px}.bottle{width:24px;height:48px;position:relative;flex:none;background:linear-gradient(90deg,#132d28,#3a5b49 38%,#244238 68%,#10251f);clip-path:polygon(37% 0,63% 0,63% 22%,71% 27%,84% 32%,94% 41%,97% 48%,97% 94%,91% 100%,9% 100%,3% 94%,3% 48%,6% 41%,16% 32%,29% 27%,37% 22%);filter:drop-shadow(0 2px 2px #0002)}.bottle:before{content:'';position:absolute;top:0;left:38%;width:24%;height:17%;background:linear-gradient(90deg,#70262d,#b34a4f 48%,#76252b);border-radius:2px 2px 0 0}.bottle:after{content:'';position:absolute;top:44%;left:16%;right:16%;height:27%;background:linear-gradient(90deg,#d8cfba,#f3eddf 48%,#d8cfba);border-top:2px solid #b88d4d;border-bottom:2px solid #7d3037;box-shadow:inset 0 0 0 1px #b7aa8d}.bottle.red{background:linear-gradient(90deg,#29111e,#6b2940 38%,#4b1c31 68%,#210d18)}.bottle.white{background:linear-gradient(90deg,#4a482b,#88905a 38%,#5d673d 68%,#363b24)}.bottle.rose{background:linear-gradient(90deg,#873a50,#d98998 38%,#b85f75 68%,#733047)}.bottle.white:before{background:linear-gradient(90deg,#8b6d2d,#d0aa55 48%,#88682a)}.bottle.rose:before{background:linear-gradient(90deg,#9d5363,#e2a5ae 48%,#914355)}.vintage{font-size:10px;color:var(--muted);margin-bottom:3px}.wname{font-weight:600;font-size:12px}.producer{font-size:11px;color:var(--muted);margin-top:3px}.type{font-size:12px}.badge{display:inline-block;border-radius:99px;padding:5px 9px;font-size:10px;font-weight:600;background:#f2f0eb;color:#62635d}.badge.red{background:#f3e8e9;color:#8a4650}.badge.white{background:#f5f0df;color:#88743f}.badge.rose{background:#f8e8e9;color:#ad6266}.quantity{font-weight:600}.window{font-size:11px;color:#60615b;white-space:nowrap}.w-dot{display:inline-block;width:7px;height:7px;border-radius:50%;margin-right:6px;background:#6b9c74}.w-dot.yellow{background:#d8ae4b}.w-dot.red{background:#bc6460}.location{font-size:11px;color:#686961;white-space:nowrap}.arrow{color:#aaa;font-size:18px}.mobile-card{display:none}.foot{padding:14px 3px;display:flex;justify-content:space-between;color:var(--muted);font-size:11px}.overlay{position:fixed;inset:0;background:#25231f66;backdrop-filter:blur(2px);z-index:10;display:none;align-items:center;justify-content:center;padding:18px}.overlay.show{display:flex}.panel{background:#fbfaf7;border-radius:14px;width:min(790px,100%);max-height:92vh;overflow:auto;box-shadow:0 25px 80px #0003}.panel-head{display:flex;justify-content:space-between;align-items:start;padding:25px 28px 20px;border-bottom:1px solid var(--line)}.panel-head h2{font:500 25px 'Playfair Display',serif;margin:0}.close{border:0;background:#f1eee8;width:32px;height:32px;border-radius:50%;font-size:19px;color:#777}.detail{padding:24px 28px}.detail-title{display:flex;gap:16px;align-items:center}.detail-title .bottle{width:32px;height:58px}.detail-title .bottle:before{left:38%}.detail-title .bottle:after{top:44%;height:27%}.detail-title h3{font:500 24px 'Playfair Display',serif;margin:2px 0}.detail-title .producer{font-size:13px}.detail-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:17px;padding:23px 0 18px;border-bottom:1px solid var(--line)}.field-label{font-size:10px;text-transform:uppercase;letter-spacing:1px;color:var(--muted);margin-bottom:6px}.field-value{font-size:13px;font-weight:600}.drinking{padding:15px 16px;border-radius:9px;background:#edf3ec;display:flex;align-items:center;gap:13px;margin:18px 0}.drinking.yellow{background:#f6f0df}.drinking.red{background:#f4e8e7}.drinking .w-dot{width:10px;height:10px;margin:0}.drinking strong{font-size:12px}.drinking span{font-size:11px;color:#696a62}.notes-block{margin-top:20px}.notes-block h4{font-size:12px;margin:0 0 9px}.notes-block p{margin:0;color:#65665f;line-height:1.65;font-size:12px}.personal-list{display:grid;gap:8px}.personal-note{background:#f4f1ec;padding:11px 13px;border-radius:8px;font-size:12px;color:#55564f}.personal-note small{display:block;color:var(--muted);margin-top:5px}.panel-actions{padding:17px 28px 23px;border-top:1px solid var(--line);display:flex;justify-content:space-between;align-items:center;gap:12px}.stars{display:flex;gap:3px}.star{border:0;background:none;color:#d8d4cb;font-size:22px;padding:0 2px}.star.on{color:#c99f4c}.form{padding:24px 28px}.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:15px}.form label{display:block;font-size:11px;color:#66675f;margin-bottom:6px}.form input,.form select,.form textarea{width:100%;border:1px solid var(--line);border-radius:7px;background:white;padding:10px 11px;outline:none}.form textarea{min-height:80px;resize:vertical}.form .span2{grid-column:span 2}.scanbox{border:1px dashed #c9c4ba;border-radius:9px;padding:16px;text-align:center;background:#f7f5f0;color:var(--muted);font-size:12px}.scanbox input{display:none}.scanbox label{cursor:pointer;color:var(--wine);font-weight:600}.form-actions{display:flex;justify-content:flex-end;gap:9px;margin-top:20px}.toast{position:fixed;bottom:22px;left:50%;transform:translate(-50%,20px);background:#272824;color:#fff;padding:12px 18px;border-radius:8px;font-size:12px;opacity:0;transition:.2s;z-index:20;pointer-events:none}.toast.show{opacity:1;transform:translate(-50%,0)}.settings{padding:24px 28px}.settings p{font-size:12px;line-height:1.6;color:var(--muted)}.settings .form-grid{margin-top:18px}
-  @media(max-width:900px){.layout{padding:32px 22px 55px}.stats{grid-template-columns:repeat(2,1fr)}.table-wrap{overflow:auto}table{min-width:790px}.heading h1{font-size:32px}}
-  @media(max-width:620px){.topbar{height:60px;padding:0 17px}.sync{display:none}.layout{padding:28px 15px 40px}.heading{align-items:start;gap:18px;flex-direction:column;margin-bottom:20px}.heading h1{font-size:31px}.heading p{font-size:12px}.actions{width:100%}.actions .btn{flex:1;justify-content:center;padding:10px 8px}.stats{gap:8px;margin-bottom:22px}.stat{padding:12px}.stat strong{font-size:19px}.stat label{font-size:10px}.stat-icon{width:30px;height:30px}.toolbar{align-items:stretch;flex-direction:column;gap:13px}.tabs{gap:18px}.tools{width:100%}.search{flex:1}.search input{width:100%}.tools select{max-width:130px}.table-wrap{display:none}.mobile-card{display:flex;background:white;border:1px solid var(--line);border-radius:9px;padding:13px 12px;align-items:center;gap:11px;margin-bottom:8px}.mobile-card .bottle{width:22px;height:42px}.mobile-card .bottle:before{left:38%}.mobile-card .bottle:after{top:44%;height:27%}.mc-main{flex:1;min-width:0}.mc-top{display:flex;justify-content:space-between;gap:8px;align-items:center}.mc-top .wname{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.mc-sub{font-size:10px;color:var(--muted);margin-top:4px}.mc-bottom{display:flex;align-items:center;justify-content:space-between;margin-top:8px}.mc-bottom .window{font-size:10px}.mobile-list{display:block}.detail{padding:18px}.panel-head{padding:20px 18px}.panel-actions{padding:15px 18px 19px}.form,.settings{padding:19px 18px}.detail-grid{grid-template-columns:1fr 1fr;gap:14px}.foot{font-size:10px}}
-  </style>
-</head>
+    <title>Cellar — Wine collection</title>
+    <style type="text/css">
+      @import url("https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap");
+      :root {
+        --ink: #252622;
+        --muted: #85867f;
+        --line: #e9e7e1;
+        --paper: #f6f4ef;
+        --white: #fff;
+        --wine: #752c3b;
+        --wine2: #9e5260;
+        --sage: #66836b;
+        --gold: #bc9551;
+        --shadow: 0 10px 35px #2828200c;
+      }
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        background: var(--paper);
+        color: var(--ink);
+        font:
+          15px "DM Sans",
+          sans-serif;
+      }
+      button,
+      input,
+      select,
+      textarea {
+        font: inherit;
+        color: inherit;
+      }
+      button {
+        cursor: pointer;
+      }
+      .app {
+        min-height: 100vh;
+      }
+      .topbar {
+        height: 70px;
+        padding: 0 5.2vw;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        background: #fbfaf7;
+        border-bottom: 1px solid var(--line);
+        position: sticky;
+        top: 0;
+        z-index: 5;
+      }
+      .brand {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        font:
+          600 19px "Playfair Display",
+          serif;
+        letter-spacing: 0.2px;
+      }
+      .brand-mark {
+        width: 32px;
+        height: 32px;
+        background: var(--wine);
+        border-radius: 50% 50% 50% 4px;
+        transform: rotate(-45deg);
+        display: grid;
+        place-items: center;
+        color: #fff;
+        font:
+          600 15px "Playfair Display",
+          serif;
+      }
+      .brand-mark span {
+        transform: rotate(45deg);
+      }
+      .top-right {
+        display: flex;
+        align-items: center;
+        gap: 20px;
+      }
+      .sync {
+        font-size: 14px;
+        color: var(--muted);
+        display: flex;
+        gap: 8px;
+        align-items: center;
+      }
+      .dot {
+        width: 7px;
+        height: 7px;
+        background: #b0a271;
+        border-radius: 50%;
+      }
+      .user {
+        width: 34px;
+        height: 34px;
+        border-radius: 50%;
+        background: #e8e1d8;
+        display: grid;
+        place-items: center;
+        color: #715c4d;
+        font-weight: 600;
+      }
+      .layout {
+        max-width: 1320px;
+        margin: auto;
+        padding: 42px 34px 70px;
+      }
+      .heading {
+        display: flex;
+        justify-content: space-between;
+        align-items: end;
+        margin-bottom: 27px;
+      }
+      .eyebrow {
+        text-transform: uppercase;
+        letter-spacing: 1.8px;
+        font-size: 12px;
+        color: var(--wine);
+        font-weight: 700;
+        margin-bottom: 9px;
+      }
+      .heading h1 {
+        font:
+          500 37px "Playfair Display",
+          serif;
+        margin: 0;
+        letter-spacing: -0.7px;
+      }
+      .heading p {
+        color: var(--muted);
+        margin: 9px 0 0;
+      }
+      .actions {
+        display: flex;
+        gap: 10px;
+      }
+      .btn {
+        border: 1px solid var(--line);
+        background: #fff;
+        border-radius: 8px;
+        padding: 11px 16px;
+        font-weight: 600;
+        font-size: 14px;
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        transition: 0.15s;
+      }
+      .btn:hover {
+        transform: translateY(-1px);
+        box-shadow: var(--shadow);
+      }
+      .btn.primary {
+        background: var(--wine);
+        border-color: var(--wine);
+        color: #fff;
+      }
+      .btn.quiet {
+        background: transparent;
+      }
+      .stats {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 13px;
+        margin-bottom: 25px;
+      }
+      .stat {
+        background: #fff;
+        border: 1px solid var(--line);
+        border-radius: 10px;
+        padding: 16px 18px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+      }
+      .stat-btn {
+        width: 100%;
+        text-align: left;
+        transition: 0.15s;
+      }
+      .stat-btn:hover {
+        border-color: #d8cfc9;
+        transform: translateY(-1px);
+        box-shadow: var(--shadow);
+      }
+      .stat-btn.active {
+        border-color: var(--wine);
+        background: #fcf6f6;
+        box-shadow: var(--shadow);
+      }
+      .stat label {
+        color: var(--muted);
+        font-size: 13px;
+      }
+      .stat-btn label {
+        cursor: pointer;
+      }
+      .stat strong {
+        display: block;
+        font:
+          500 23px "Playfair Display",
+          serif;
+        margin-top: 5px;
+      }
+      .stat-icon {
+        width: 35px;
+        height: 35px;
+        border-radius: 50%;
+        display: grid;
+        place-items: center;
+        background: #f5f0ed;
+        color: var(--wine);
+        font-size: 17px;
+      }
+      .empty-state {
+        background: #fff;
+        border: 1px solid var(--line);
+        border-radius: 11px;
+        padding: 34px 20px;
+        text-align: center;
+        color: var(--muted);
+        font-size: 14px;
+        box-shadow: var(--shadow);
+      }
+      .toolbar {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin: 0 0 13px;
+      }
+      .tabs {
+        display: flex;
+        gap: 20px;
+        align-items: center;
+      }
+      .tab {
+        border: 0;
+        background: none;
+        padding: 8px 0;
+        color: var(--muted);
+        font-size: 14px;
+        font-weight: 600;
+        position: relative;
+      }
+      .tab.active {
+        color: var(--wine);
+      }
+      .tab.active:after {
+        content: "";
+        height: 2px;
+        background: var(--wine);
+        position: absolute;
+        bottom: -7px;
+        left: 0;
+        right: 0;
+      }
+      .tools {
+        display: flex;
+        gap: 9px;
+      }
+      .search {
+        position: relative;
+      }
+      .search input {
+        width: 220px;
+        background: #fff;
+        border: 1px solid var(--line);
+        border-radius: 7px;
+        padding: 10px 12px 10px 34px;
+        outline: none;
+      }
+      .search:before {
+        content: "⌕";
+        position: absolute;
+        left: 12px;
+        top: 6px;
+        font-size: 20px;
+        color: var(--muted);
+      }
+      select {
+        border: 1px solid var(--line);
+        background: #fff;
+        border-radius: 7px;
+        padding: 10px 30px 10px 11px;
+        font-size: 14px;
+        outline: none;
+      }
+      .table-wrap {
+        background: #fff;
+        border: 1px solid var(--line);
+        border-radius: 11px;
+        overflow: hidden;
+        box-shadow: var(--shadow);
+      }
+      table {
+        width: 100%;
+        border-collapse: collapse;
+        text-align: left;
+      }
+      th {
+        font-size: 12px;
+        color: #888980;
+        text-transform: uppercase;
+        letter-spacing: 0.9px;
+        font-weight: 700;
+        padding: 14px 17px;
+        border-bottom: 1px solid var(--line);
+        background: #fcfbf9;
+      }
+      td {
+        padding: 13px 17px;
+        border-bottom: 1px solid #f0eee9;
+        vertical-align: middle;
+      }
+      tbody tr {
+        cursor: pointer;
+        transition: background 0.12s;
+      }
+      tbody tr:hover {
+        background: #fbf8f5;
+      }
+      tbody tr:last-child td {
+        border-bottom: 0;
+      }
+      .winecell {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        min-width: 235px;
+      }
+      .bottle {
+        width: 24px;
+        height: 48px;
+        position: relative;
+        flex: none;
+        background: linear-gradient(
+          90deg,
+          #132d28,
+          #3a5b49 38%,
+          #244238 68%,
+          #10251f
+        );
+        clip-path: polygon(
+          37% 0,
+          63% 0,
+          63% 22%,
+          71% 27%,
+          84% 32%,
+          94% 41%,
+          97% 48%,
+          97% 94%,
+          91% 100%,
+          9% 100%,
+          3% 94%,
+          3% 48%,
+          6% 41%,
+          16% 32%,
+          29% 27%,
+          37% 22%
+        );
+        filter: drop-shadow(0 2px 2px #0002);
+      }
+      .bottle:before {
+        content: "";
+        position: absolute;
+        top: 0;
+        left: 38%;
+        width: 24%;
+        height: 17%;
+        background: linear-gradient(90deg, #70262d, #b34a4f 48%, #76252b);
+        border-radius: 2px 2px 0 0;
+      }
+      .bottle:after {
+        content: "";
+        position: absolute;
+        top: 44%;
+        left: 16%;
+        right: 16%;
+        height: 27%;
+        background: linear-gradient(90deg, #d8cfba, #f3eddf 48%, #d8cfba);
+        border-top: 2px solid #b88d4d;
+        border-bottom: 2px solid #7d3037;
+        box-shadow: inset 0 0 0 1px #b7aa8d;
+      }
+      .bottle.red {
+        background: linear-gradient(
+          90deg,
+          #29111e,
+          #6b2940 38%,
+          #4b1c31 68%,
+          #210d18
+        );
+      }
+      .bottle.white {
+        background: linear-gradient(
+          90deg,
+          #4a482b,
+          #88905a 38%,
+          #5d673d 68%,
+          #363b24
+        );
+      }
+      .bottle.rose {
+        background: linear-gradient(
+          90deg,
+          #873a50,
+          #d98998 38%,
+          #b85f75 68%,
+          #733047
+        );
+      }
+      .bottle.white:before {
+        background: linear-gradient(90deg, #8b6d2d, #d0aa55 48%, #88682a);
+      }
+      .bottle.rose:before {
+        background: linear-gradient(90deg, #9d5363, #e2a5ae 48%, #914355);
+      }
+      .bottle.fortified {
+        background: linear-gradient(90deg, #4b250e, #b86a24 38%, #854314 68%, #361909);
+      }
+      .bottle.fortified:before {
+        background: linear-gradient(90deg, #7f5d24, #d9b25f 48%, #6d4f1d);
+      }
+      .vintage {
+        font-size: 12px;
+        color: var(--muted);
+        margin-bottom: 3px;
+      }
+      .wname {
+        font-weight: 600;
+        font-size: 14px;
+      }
+      .producer {
+        font-size: 13px;
+        color: var(--muted);
+        margin-top: 3px;
+      }
+      .type {
+        font-size: 14px;
+      }
+      .badge {
+        display: inline-block;
+        border-radius: 99px;
+        padding: 5px 9px;
+        font-size: 12px;
+        font-weight: 600;
+        background: #f2f0eb;
+        color: #62635d;
+      }
+      .badge.red {
+        background: #f3e8e9;
+        color: #8a4650;
+      }
+      .badge.white {
+        background: #f5f0df;
+        color: #88743f;
+      }
+      .badge.rose {
+        background: #f8e8e9;
+        color: #ad6266;
+      }
+      .badge.fortified {
+        background: #f6ebe0;
+        color: #8f4e1c;
+      }
+      .quantity {
+        font-weight: 600;
+      }
+      .window {
+        font-size: 13px;
+        color: #60615b;
+        white-space: nowrap;
+      }
+      .w-dot {
+        display: inline-block;
+        width: 7px;
+        height: 7px;
+        border-radius: 50%;
+        margin-right: 6px;
+        background: #6b9c74;
+      }
+      .w-dot.yellow {
+        background: #d8ae4b;
+      }
+      .w-dot.red {
+        background: #bc6460;
+      }
+      .location {
+        font-size: 13px;
+        color: #686961;
+        white-space: nowrap;
+      }
+      .arrow {
+        color: #aaa;
+        font-size: 18px;
+      }
+      .mobile-card {
+        display: none;
+      }
+      .foot {
+        padding: 14px 3px;
+        display: flex;
+        justify-content: space-between;
+        color: var(--muted);
+        font-size: 13px;
+      }
+      .overlay {
+        position: fixed;
+        inset: 0;
+        background: #25231f66;
+        backdrop-filter: blur(2px);
+        z-index: 10;
+        display: none;
+        align-items: center;
+        justify-content: center;
+        padding: 18px;
+      }
+      .overlay.show {
+        display: flex;
+      }
+      .panel {
+        background: #fbfaf7;
+        border-radius: 14px;
+        width: min(790px, 100%);
+        max-height: 92vh;
+        overflow: auto;
+        box-shadow: 0 25px 80px #0003;
+      }
+      .panel-head {
+        display: flex;
+        justify-content: space-between;
+        align-items: start;
+        padding: 25px 28px 20px;
+        border-bottom: 1px solid var(--line);
+      }
+      .panel-head h2 {
+        font:
+          500 25px "Playfair Display",
+          serif;
+        margin: 0;
+      }
+      .close {
+        border: 0;
+        background: #f1eee8;
+        width: 32px;
+        height: 32px;
+        border-radius: 50%;
+        font-size: 19px;
+        color: #777;
+      }
+      .detail {
+        padding: 24px 28px;
+      }
+      .detail-title {
+        display: flex;
+        gap: 16px;
+        align-items: center;
+      }
+      .detail-title .bottle {
+        width: 32px;
+        height: 58px;
+      }
+      .detail-title .bottle:before {
+        left: 38%;
+      }
+      .detail-title .bottle:after {
+        top: 44%;
+        height: 27%;
+      }
+      .detail-title h3 {
+        font:
+          500 24px "Playfair Display",
+          serif;
+        margin: 2px 0;
+      }
+      .detail-title .producer {
+        font-size: 14px;
+      }
+      .detail-grid {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 17px;
+        padding: 23px 0 18px;
+        border-bottom: 1px solid var(--line);
+      }
+      .field-label {
+        font-size: 12px;
+        text-transform: uppercase;
+        letter-spacing: 1px;
+        color: var(--muted);
+        margin-bottom: 6px;
+      }
+      .field-value {
+        font-size: 14px;
+        font-weight: 600;
+      }
+      .drinking {
+        padding: 15px 16px;
+        border-radius: 9px;
+        background: #edf3ec;
+        display: flex;
+        align-items: center;
+        gap: 13px;
+        margin: 18px 0;
+      }
+      .drinking.yellow {
+        background: #f6f0df;
+      }
+      .drinking.red {
+        background: #f4e8e7;
+      }
+      .drinking .w-dot {
+        width: 10px;
+        height: 10px;
+        margin: 0;
+      }
+      .drinking strong {
+        font-size: 14px;
+      }
+      .drinking span {
+        font-size: 13px;
+        color: #696a62;
+      }
+      .notes-block {
+        margin-top: 20px;
+      }
+      .notes-block h4 {
+        font-size: 14px;
+        margin: 0 0 9px;
+      }
+      .notes-block p {
+        margin: 0;
+        color: #65665f;
+        line-height: 1.65;
+        font-size: 14px;
+      }
+      .personal-list {
+        display: grid;
+        gap: 8px;
+      }
+      .personal-note {
+        background: #f4f1ec;
+        padding: 11px 13px;
+        border-radius: 8px;
+        font-size: 14px;
+        color: #55564f;
+      }
+      .personal-note small {
+        display: block;
+        color: var(--muted);
+        margin-top: 5px;
+      }
+      .panel-actions {
+        padding: 17px 28px 23px;
+        border-top: 1px solid var(--line);
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 12px;
+      }
+      .stars {
+        display: flex;
+        gap: 3px;
+      }
+      .star {
+        border: 0;
+        background: none;
+        color: #d8d4cb;
+        font-size: 22px;
+        padding: 0 2px;
+      }
+      .star.on {
+        color: #c99f4c;
+      }
+      .form {
+        padding: 24px 28px;
+      }
+      .form-grid {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 15px;
+      }
+      .form label {
+        display: block;
+        font-size: 13px;
+        color: #66675f;
+        margin-bottom: 6px;
+      }
+      .form input,
+      .form select,
+      .form textarea {
+        width: 100%;
+        border: 1px solid var(--line);
+        border-radius: 7px;
+        background: white;
+        padding: 10px 11px;
+        outline: none;
+      }
+      .form textarea {
+        min-height: 80px;
+        resize: vertical;
+      }
+      .form .span2 {
+        grid-column: span 2;
+      }
+      .scanbox {
+        border: 1px dashed #c9c4ba;
+        border-radius: 9px;
+        padding: 16px;
+        text-align: center;
+        background: #f7f5f0;
+        color: var(--muted);
+        font-size: 14px;
+      }
+      .scanbox input {
+        display: none;
+      }
+      .scanbox label {
+        cursor: pointer;
+        color: var(--wine);
+        font-weight: 600;
+      }
+      .form-actions {
+        display: flex;
+        justify-content: flex-end;
+        gap: 9px;
+        margin-top: 20px;
+      }
+      .toast {
+        position: fixed;
+        bottom: 22px;
+        left: 50%;
+        transform: translate(-50%, 20px);
+        background: #272824;
+        color: #fff;
+        padding: 12px 18px;
+        border-radius: 8px;
+        font-size: 14px;
+        opacity: 0;
+        transition: 0.2s;
+        z-index: 20;
+        pointer-events: none;
+      }
+      .toast.show {
+        opacity: 1;
+        transform: translate(-50%, 0);
+      }
+      .settings {
+        padding: 24px 28px;
+      }
+      .settings p {
+        font-size: 14px;
+        line-height: 1.6;
+        color: var(--muted);
+      }
+      .settings .form-grid {
+        margin-top: 18px;
+      }
+      .rack-wrap {
+        background: #fff;
+        border: 1px solid var(--line);
+        border-radius: 11px;
+        padding: 20px 22px 22px;
+        box-shadow: var(--shadow);
+      }
+      .rack-head {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 14px;
+        flex-wrap: wrap;
+        margin-bottom: 16px;
+        padding-bottom: 14px;
+        border-bottom: 1px solid var(--line);
+      }
+      .rack-summary {
+        font-size: 14px;
+        color: var(--muted);
+      }
+      .rack-summary strong {
+        color: var(--ink);
+        font-weight: 600;
+      }
+      .rack-legend {
+        display: flex;
+        align-items: center;
+        gap: 14px;
+        flex-wrap: wrap;
+        font-size: 13px;
+        color: var(--muted);
+      }
+      .legend-item {
+        display: inline-flex;
+        align-items: center;
+        gap: 5px;
+      }
+      .legend-swatch {
+        width: 11px;
+        height: 11px;
+        border-radius: 50%;
+        border: 1px solid #00000028;
+        box-shadow: inset 0 2px 3px #ffffff55;
+      }
+      .legend-swatch.red {
+        background: radial-gradient(
+          circle at 35% 32%,
+          #a3293e,
+          #6e1123 64%,
+          #400713
+        );
+      }
+      .legend-swatch.white {
+        background: radial-gradient(
+          circle at 35% 32%,
+          #efe29e,
+          #a89242 68%,
+          #6a5c25
+        );
+      }
+      .legend-swatch.rose {
+        background: radial-gradient(
+          circle at 35% 32%,
+          #f3bbc1,
+          #b96976 68%,
+          #773a45
+        );
+      }
+      .legend-swatch.fortified {
+        background: radial-gradient(
+          circle at 35% 32%,
+          #e39747,
+          #9e5218 66%,
+          #522609
+        );
+      }
+      .legend-swatch.empty {
+        background: #2a1d15;
+        border: 1px dashed #6b5240;
+        box-shadow: inset 0 1px 3px #0008;
+      }
+      .cellar-room {
+        position: relative;
+        max-width: 560px;
+        margin: 8px auto 0;
+        padding: 72px 58px 46px;
+        border-radius: 280px 280px 16px 16px;
+        background-color: #241b15;
+        background-image:
+          radial-gradient(
+            ellipse 76% 28% at 50% 6%,
+            #f8d38a4d,
+            #cf94401f 42%,
+            transparent 74%
+          ),
+          radial-gradient(
+            ellipse 90% 18% at 50% 100%,
+            #000d,
+            transparent 70%
+          ),
+          linear-gradient(
+            90deg,
+            #0d0805bb 0%,
+            transparent 16%,
+            transparent 84%,
+            #0d0805bb 100%
+          ),
+          repeating-linear-gradient(
+            0deg,
+            transparent 0 20px,
+            #120b0788 20px 22px
+          ),
+          linear-gradient(335deg, #32251c 23px, transparent 23px),
+          linear-gradient(155deg, #2d2119 23px, transparent 23px),
+          linear-gradient(335deg, #291e17 23px, transparent 23px),
+          linear-gradient(155deg, #36281f 23px, transparent 23px);
+        background-size:
+          100% 100%,
+          100% 100%,
+          100% 100%,
+          100% 44px,
+          58px 44px,
+          58px 44px,
+          58px 44px,
+          58px 44px;
+        background-position:
+          0 0,
+          0 0,
+          0 0,
+          0 0,
+          0px 2px,
+          4px 24px,
+          29px 24px,
+          34px 2px;
+        border: 3px solid #1e140e;
+        box-shadow:
+          inset 0 0 0 2px #6b513d66,
+          inset 0 0 0 9px #211711aa,
+          inset 0 0 0 11px #523d2d55,
+          inset 0 0 72px #000e,
+          0 22px 48px #261a1238;
+        overflow: hidden;
+      }
+      .cellar-sconce {
+        position: relative;
+        width: 68px;
+        height: 14px;
+        margin: 0 auto 28px;
+        border-radius: 7px 7px 4px 4px;
+        background:
+          linear-gradient(
+            180deg,
+            #e8cd93 0%,
+            #b8904f 45%,
+            #6e4f23 88%,
+            #3d2b12 100%
+          );
+        border: 1px solid #352510;
+        box-shadow:
+          0 0 22px #f6ca78cc,
+          0 12px 44px #f4c67677,
+          inset 0 1px 0 #fff7d6cc,
+          inset 0 -2px 3px #0006;
+      }
+      .cellar-sconce:before {
+        content: "";
+        position: absolute;
+        left: 50%;
+        top: -10px;
+        transform: translateX(-50%);
+        width: 14px;
+        height: 11px;
+        border-radius: 4px 4px 0 0;
+        background: linear-gradient(90deg, #5d421e, #c6a060 50%, #4b3417);
+        border: 1px solid #2b1d0b;
+      }
+      .cellar-sconce:after {
+        content: "";
+        position: absolute;
+        left: 50%;
+        top: 12px;
+        transform: translateX(-50%);
+        width: 240px;
+        height: 68px;
+        background: radial-gradient(
+          ellipse at 50% 0%,
+          #f8d5924d,
+          #e3ab521a 46%,
+          transparent 76%
+        );
+        pointer-events: none;
+      }
+      .rack-scroll {
+        overflow-x: auto;
+        -webkit-overflow-scrolling: touch;
+      }
+      .rack-cabinet {
+        position: relative;
+        background:
+          repeating-linear-gradient(
+            90deg,
+            transparent 0 7px,
+            #00000018 7px 8px,
+            transparent 8px 19px,
+            #ffffff08 19px 20px,
+            transparent 20px 33px,
+            #00000024 33px 34px
+          ),
+          repeating-linear-gradient(
+            180deg,
+            transparent 0 58px,
+            #00000012 58px 60px
+          ),
+          linear-gradient(
+            180deg,
+            #765036 0%,
+            #553825 5%,
+            #432a1a 48%,
+            #352013 92%,
+            #22140c 100%
+          );
+        border-radius: 9px 9px 4px 4px;
+        padding: 22px 16px 18px;
+        box-shadow:
+          inset 2px 0 0 #b0835d55,
+          inset -2px 0 0 #140b06aa,
+          inset 0 2px 0 #c6986d99,
+          inset 0 -5px 14px #000c,
+          0 0 0 1px #0f0905,
+          0 26px 46px #000e,
+          0 10px 18px #000a;
+        border: 1px solid #1b110b;
+        width: 100%;
+        max-width: 348px;
+        margin: 0 auto;
+      }
+      .rack-cabinet:before {
+        content: "";
+        position: absolute;
+        left: -9px;
+        right: -9px;
+        top: -9px;
+        height: 14px;
+        border-radius: 5px 5px 2px 2px;
+        background: linear-gradient(
+          180deg,
+          #926646 0%,
+          #66432b 52%,
+          #3b2416 86%,
+          #1e120a 100%
+        );
+        border: 1px solid #1b110a;
+        box-shadow:
+          inset 0 1px 0 #d0a47a88,
+          0 7px 14px #000b;
+      }
+      .rack-cabinet:after {
+        content: "";
+        position: absolute;
+        left: -8px;
+        right: -8px;
+        bottom: -9px;
+        height: 12px;
+        border-radius: 2px 2px 5px 5px;
+        background: linear-gradient(180deg, #4b3120, #2b1b11 65%, #160d07);
+        border: 1px solid #140c07;
+        box-shadow:
+          inset 0 1px 0 #8a624455,
+          0 10px 18px #000c;
+      }
+      .rack-plaque {
+        position: relative;
+        margin: 0 auto 12px;
+        width: fit-content;
+        padding: 4px 20px;
+        border-radius: 4px;
+        background: linear-gradient(
+          180deg,
+          #e3c88e 0%,
+          #b89455 48%,
+          #81612e 88%,
+          #614720 100%
+        );
+        border: 1px solid #3c2b12;
+        color: #241708;
+        font-family: "Playfair Display", serif;
+        font-size: 12px;
+        font-weight: 700;
+        letter-spacing: 1.9px;
+        text-transform: uppercase;
+        text-shadow: 0 1px 0 #f7e9c4aa;
+        box-shadow:
+          inset 0 1px 0 #fff1ccbb,
+          inset 0 -1px 0 #3f2d1188,
+          0 3px 6px #0009;
+      }
+      .rack-plaque:before,
+      .rack-plaque:after {
+        content: "";
+        position: absolute;
+        top: 50%;
+        transform: translateY(-50%);
+        width: 4px;
+        height: 4px;
+        border-radius: 50%;
+        background: radial-gradient(circle at 35% 35%, #f5e2b5, #573e1c);
+        box-shadow: 0 1px 1px #0008;
+      }
+      .rack-plaque:before {
+        left: 6px;
+      }
+      .rack-plaque:after {
+        right: 6px;
+      }
+      .rack-grid {
+        display: grid;
+        grid-template-columns: 22px repeat(5, minmax(0, 1fr));
+        gap: 6px;
+        padding: 9px;
+        border-radius: 6px;
+        background: linear-gradient(180deg, #140c07, #1f130c 50%, #170e09);
+        box-shadow:
+          inset 0 8px 18px #000f,
+          inset 0 -2px 4px #63442e55,
+          inset 4px 0 10px #000b,
+          inset -4px 0 10px #000b,
+          0 1px 0 #9b725155;
+      }
+      .rack-col-head {
+        text-align: center;
+        font-family: "Playfair Display", serif;
+        font-size: 14px;
+        font-weight: 600;
+        letter-spacing: 1.2px;
+        color: #e8cfa0;
+        padding: 0 0 4px;
+        text-transform: uppercase;
+        text-shadow: 0 1px 2px #000;
+      }
+      .rack-row-num {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 11px;
+        font-weight: 600;
+        color: #9e8466;
+        font-variant-numeric: tabular-nums;
+        text-shadow: 0 1px 2px #000;
+      }
+      .rack-slot {
+        border: 1px solid #3a2619;
+        background:
+          radial-gradient(
+            circle at 50% 82%,
+            transparent 48%,
+            #573924 49%,
+            #573924 53%,
+            transparent 54%
+          ),
+          linear-gradient(180deg, #0b0604 0%, #1f140d 55%, #2b1b12 100%);
+        border-radius: 8px 8px 5px 5px;
+        padding: 0;
+        aspect-ratio: 1 / 1;
+        width: 100%;
+        display: grid;
+        place-items: center;
+        cursor: pointer;
+        transition:
+          box-shadow 0.16s ease,
+          border-color 0.16s ease,
+          opacity 0.15s ease;
+        position: relative;
+        overflow: hidden;
+        box-shadow:
+          inset 0 7px 12px #000f,
+          inset 3px 0 7px #000b,
+          inset -3px 0 7px #000b,
+          inset 0 -2px 2px #8a624433,
+          0 1px 0 #704e3644;
+      }
+      .rack-slot:hover {
+        z-index: 2;
+        box-shadow:
+          inset 0 4px 8px #000a,
+          0 0 0 1px #d6ae74,
+          0 8px 16px #000d;
+        border-color: #d6ae74;
+      }
+      .rack-slot.empty:hover {
+        background: linear-gradient(180deg, #21150e, #362317);
+      }
+      .rack-slot.occupied {
+        background: linear-gradient(180deg, #100906, #1b110b 65%, #241710);
+      }
+      .rack-slot.occupied.red {
+        border-color: #6b2b39;
+      }
+      .rack-slot.occupied.white {
+        border-color: #7d6d3b;
+      }
+      .rack-slot.occupied.rose {
+        border-color: #824b57;
+      }
+      .rack-slot.dim {
+        opacity: 0.2;
+      }
+      .rack-slot.match {
+        box-shadow:
+          0 0 0 2px #f4cf88,
+          0 0 18px #f4cf8888;
+        border-color: #f4cf88;
+      }
+      .bottle-cap {
+        width: 78%;
+        height: 78%;
+        border-radius: 50%;
+        flex: none;
+        position: relative;
+        display: grid;
+        place-items: center;
+        box-shadow:
+          0 7px 11px #000f,
+          0 2px 3px #000e,
+          inset 0 4px 6px #ffffff66,
+          inset 0 -4px 7px #000c,
+          inset 0 0 0 1px #ffffff26;
+        border: 2px solid #0e0805;
+        pointer-events: none;
+        transition:
+          transform 0.16s ease,
+          box-shadow 0.16s ease;
+      }
+      .rack-slot:hover .bottle-cap {
+        transform: scale(1.06);
+        box-shadow:
+          0 9px 14px #000f,
+          inset 0 5px 7px #ffffff88,
+          inset 0 -4px 7px #000b,
+          inset 0 0 0 1px #ffffff38;
+      }
+      .bottle-cap:before {
+        content: "";
+        width: 28%;
+        height: 28%;
+        border-radius: 50%;
+        background: radial-gradient(
+          circle at 36% 32%,
+          #f5e6c8,
+          #bc9c66 64%,
+          #6f542d
+        );
+        box-shadow:
+          inset 0 2px 3px #0008,
+          0 1px 2px #0007,
+          0 0 0 1px #0006;
+        opacity: 0.94;
+      }
+      .bottle-cap:after {
+        content: "";
+        position: absolute;
+        top: 12%;
+        left: 20%;
+        width: 30%;
+        height: 18%;
+        border-radius: 50%;
+        background: radial-gradient(ellipse, #ffffff99, transparent 74%);
+        transform: rotate(-28deg);
+        pointer-events: none;
+      }
+      .bottle-cap.red {
+        background: radial-gradient(
+          circle at 32% 28%,
+          #a3293e,
+          #6e1123 60%,
+          #400713
+        );
+      }
+      .bottle-cap.white {
+        background: radial-gradient(
+          circle at 32% 30%,
+          #f4e8ab,
+          #b39c4a 62%,
+          #645622
+        );
+      }
+      .bottle-cap.rose {
+        background: radial-gradient(
+          circle at 32% 30%,
+          #f5c2c7,
+          #bd6a78 62%,
+          #6e333e
+        );
+      }
+      .bottle-cap.fortified {
+        background: radial-gradient(
+          circle at 32% 28%,
+          #e89c4c,
+          #a35519 60%,
+          #54280a
+        );
+      }
+      .bottle-cap .w-dot {
+        position: absolute;
+        right: -3px;
+        bottom: -3px;
+        width: 9px;
+        height: 9px;
+        margin: 0;
+        border: 2px solid #231811;
+        box-shadow: 0 1px 2px #0009;
+      }
+      .rack-slot-body {
+        min-width: 0;
+        flex: 1;
+        display: flex;
+        flex-direction: column;
+        gap: 2px;
+      }
+      .rack-slot-top {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 4px;
+      }
+      .rack-code {
+        font-size: 11px;
+        font-weight: 700;
+        color: #8c745c;
+        letter-spacing: 0.45px;
+      }
+      .rack-slot.occupied .rack-code {
+        color: #c9b498;
+      }
+      .rack-slot .w-dot {
+        margin-right: 0;
+      }
+      .rack-wine-list {
+        display: flex;
+        flex-direction: column;
+        gap: 1px;
+        min-width: 0;
+      }
+      .rack-wine-name {
+        font-size: 13px;
+        font-weight: 600;
+        color: #f5ede0;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        line-height: 1.25;
+      }
+      .rack-wine-meta {
+        font-size: 11px;
+        color: #b8a58d;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        line-height: 1.2;
+      }
+      .rack-empty-hint {
+        font-size: 12px;
+        color: #6c5745;
+      }
+      .rack-multi {
+        position: absolute;
+        top: 2px;
+        right: 2px;
+        font-size: 11px;
+        font-weight: 700;
+        background: #1a110ce0;
+        border: 1px solid #f5ede055;
+        border-radius: 99px;
+        padding: 0 4px;
+        color: #f5ede0;
+        line-height: 1.35;
+        pointer-events: none;
+      }
+      .unmapped-wrap {
+        margin-top: 18px;
+        padding-top: 16px;
+        border-top: 1px solid var(--line);
+      }
+      .unmapped-title {
+        font-size: 13px;
+        font-weight: 700;
+        text-transform: uppercase;
+        letter-spacing: 0.9px;
+        color: var(--muted);
+        margin-bottom: 10px;
+      }
+      .unmapped-list {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+      }
+      .unmapped-chip {
+        display: inline-flex;
+        align-items: center;
+        gap: 7px;
+        border: 1px solid var(--line);
+        background: #fcfbf8;
+        border-radius: 8px;
+        padding: 7px 11px;
+        font-size: 13px;
+        text-align: left;
+        transition: 0.12s;
+      }
+      .unmapped-chip:hover {
+        background: #fff;
+        border-color: #d4cdc2;
+        box-shadow: 0 3px 10px #2828200f;
+      }
+      .unmapped-chip.dim {
+        opacity: 0.25;
+      }
+      .unmapped-chip .w-dot {
+        margin-right: 0;
+      }
+      .unmapped-chip strong {
+        font-weight: 600;
+        color: var(--ink);
+      }
+      .unmapped-chip span {
+        color: var(--muted);
+      }
+      .floor-zone {
+        margin: 20px auto 0;
+        padding: 10px 12px 9px;
+        width: 100%;
+        max-width: 348px;
+        display: block;
+        cursor: pointer;
+        border: 1px solid #59442e;
+        border-radius: 6px;
+        background:
+          repeating-linear-gradient(
+            90deg,
+            transparent 0 84px,
+            #00000033 84px 86px
+          ),
+          linear-gradient(180deg, #4a3a2d, #382b21 60%, #2a2018);
+        box-shadow:
+          inset 0 1px 0 #b8926044,
+          inset 0 2px 8px #0007,
+          0 10px 22px #0008;
+        transition:
+          transform 0.14s,
+          box-shadow 0.14s,
+          border-color 0.14s,
+          opacity 0.15s;
+      }
+      .floor-shelf {
+        display: flex;
+        align-items: flex-end;
+        justify-content: center;
+        flex-wrap: wrap;
+        gap: 7px;
+        min-height: 76px;
+        padding: 10px 12px 6px;
+        border-radius: 5px;
+        background: linear-gradient(180deg, #1b140e, #241b13 78%, #3c2c1f);
+        border-bottom: 4px solid #6b4e34;
+        box-shadow:
+          inset 0 5px 12px #000c,
+          0 1px 0 #b8926044;
+      }
+      .floor-bottle {
+        position: relative;
+        width: 24px;
+        height: 64px;
+        border-radius: 4px 4px 2px 2px;
+        flex: none;
+        box-shadow:
+          0 4px 7px #000c,
+          inset 3px 0 3px #ffffff2e;
+        clip-path: polygon(
+          32% 0,
+          68% 0,
+          68% 24%,
+          88% 36%,
+          100% 48%,
+          100% 100%,
+          0 100%,
+          0 48%,
+          12% 36%,
+          32% 24%
+        );
+      }
+      .floor-bottle:before {
+        content: "";
+        position: absolute;
+        left: 28%;
+        right: 28%;
+        top: 0;
+        height: 18%;
+        background: var(--cap, linear-gradient(90deg, #7f5d24, #d9b25f 50%, #6d4f1d));
+      }
+      .floor-bottle:after {
+        content: "";
+        position: absolute;
+        left: 14%;
+        right: 14%;
+        top: 52%;
+        height: 24%;
+        border-radius: 1px;
+        background: #efe7d5e8;
+        box-shadow: inset 0 1px 0 #ffffffaa;
+      }
+      .floor-bottle.shape-bordeaux {
+        width: 22px;
+        clip-path: polygon(
+          32% 0,
+          68% 0,
+          68% 24%,
+          94% 31%,
+          100% 38%,
+          100% 100%,
+          0 100%,
+          0 38%,
+          6% 31%,
+          32% 24%
+        );
+      }
+      .floor-bottle.shape-burgundy {
+        width: 25px;
+        clip-path: polygon(
+          33% 0,
+          67% 0,
+          67% 20%,
+          82% 33%,
+          96% 48%,
+          100% 62%,
+          100% 100%,
+          0 100%,
+          0 62%,
+          4% 48%,
+          18% 33%,
+          33% 20%
+        );
+      }
+      .floor-bottle.shape-champagne {
+        width: 26px;
+        clip-path: polygon(
+          34% 0,
+          66% 0,
+          68% 18%,
+          84% 34%,
+          98% 52%,
+          100% 68%,
+          100% 100%,
+          0 100%,
+          0 68%,
+          2% 52%,
+          16% 34%,
+          32% 18%
+        );
+      }
+      .floor-bottle.shape-flute {
+        width: 19px;
+        clip-path: polygon(
+          34% 0,
+          66% 0,
+          68% 22%,
+          82% 40%,
+          94% 58%,
+          96% 100%,
+          4% 100%,
+          6% 58%,
+          18% 40%,
+          32% 22%
+        );
+      }
+      .floor-bottle.label-dark:after {
+        background: linear-gradient(180deg, #24211e, #141210);
+        border-top: 2px solid #cfa85f;
+        border-bottom: 1px solid #cfa85f;
+      }
+      .floor-bottle.label-stripe:after {
+        background: linear-gradient(
+          180deg,
+          #f4eee1 0 38%,
+          #7d2735 38% 62%,
+          #f4eee1 62% 100%
+        );
+      }
+      .floor-bottle.label-oval:after {
+        left: 18%;
+        right: 18%;
+        top: 50%;
+        height: 28%;
+        border-radius: 50%;
+        background: radial-gradient(circle at 45% 40%, #f8f2e4, #dfd2b6);
+        border: 1px solid #8d6e3a;
+      }
+      .floor-bottle.label-split:after {
+        background: linear-gradient(
+          180deg,
+          #e8d5ad 0 46%,
+          #2f3b32 46% 100%
+        );
+        height: 26%;
+      }
+      .floor-bottle.label-classic:after {
+        background: #f2ead8e8;
+        border-top: 2px solid #b59252;
+      }
+      .floor-bottle.cap-gold {
+        --cap: linear-gradient(90deg, #8b6a2c, #ebd082 50%, #755822);
+      }
+      .floor-bottle.cap-silver {
+        --cap: linear-gradient(90deg, #6b6e73, #dfe3e8 50%, #5c5f64);
+      }
+      .floor-bottle.cap-crimson {
+        --cap: linear-gradient(90deg, #54101d, #b53245 50%, #440b16);
+      }
+      .floor-bottle.cap-slate {
+        --cap: linear-gradient(90deg, #1b1d21, #4a4e56 50%, #15171a);
+      }
+      .floor-bottle.cap-cream {
+        --cap: linear-gradient(90deg, #a8997c, #f0e6d2 50%, #8f8064);
+      }
+      .floor-bottle.cap-copper {
+        --cap: linear-gradient(90deg, #6d3a1e, #d68550 50%, #592e16);
+      }
+      .floor-bottle.red {
+        background: linear-gradient(90deg, #4b0916, #a3293e 42%, #5e0d1d);
+      }
+      .floor-bottle.white {
+        background: linear-gradient(90deg, #645622, #e5d58f 42%, #8e7b34);
+      }
+      .floor-bottle.rose {
+        background: linear-gradient(90deg, #6e333e, #ebadb4 42%, #9a4f5c);
+      }
+      .floor-bottle.fortified {
+        width: 30px;
+        height: 50px;
+        background: linear-gradient(90deg, #451f08, #d98838 42%, #7d3e11);
+        clip-path: polygon(
+          34% 0,
+          66% 0,
+          66% 20%,
+          88% 34%,
+          100% 54%,
+          94% 100%,
+          6% 100%,
+          0 54%,
+          12% 34%,
+          34% 20%
+        );
+      }
+      .floor-bottle.fortified:after {
+        top: 48%;
+        height: 26%;
+        background: #f4e2bcdd;
+      }
+      .floor-more {
+        font-size: 11px;
+        font-weight: 700;
+        color: #e6d5bc;
+        padding: 0 5px 3px;
+        line-height: 1;
+      }
+      .floor-zone:hover {
+        transform: translateY(-2px);
+        box-shadow:
+          inset 0 1px 0 #d9b57e66,
+          0 0 18px #f4c67633,
+          0 12px 24px #000a;
+        border-color: #c8a26d;
+      }
+      .floor-zone.dim {
+        opacity: 0.25;
+      }
+      .floor-zone.match {
+        box-shadow:
+          0 0 0 2px #f2cf8d,
+          0 0 16px #f2cf8d66;
+        border-color: #f2cf8d;
+      }
+      .floor-zone-left {
+        display: flex;
+        align-items: center;
+        gap: 13px;
+        min-width: 0;
+      }
+      .floor-icon {
+        width: 38px;
+        height: 38px;
+        border-radius: 8px;
+        background: #26211c;
+        border: 1px solid #594b3d;
+        color: #e6d5bc;
+        display: grid;
+        place-items: center;
+        font-size: 16px;
+        flex: none;
+      }
+      .floor-eyebrow {
+        font-size: 12px;
+        font-weight: 700;
+        text-transform: uppercase;
+        letter-spacing: 1.2px;
+        color: #d6be98;
+        margin-bottom: 2px;
+      }
+      .floor-title {
+        font:
+          500 17px "Playfair Display",
+          serif;
+        color: #f7f0e4;
+      }
+      .floor-sub {
+        font-size: 13px;
+        color: #c7b8a3;
+        margin-top: 2px;
+      }
+      .floor-cta {
+        font-size: 14px;
+        font-weight: 600;
+        color: #f0d7a8;
+        white-space: nowrap;
+        display: inline-flex;
+        align-items: center;
+        gap: 5px;
+      }
+      .floor-table-wrap {
+        border: 1px solid var(--line);
+        border-radius: 10px;
+        overflow-x: auto;
+        background: #fff;
+      }
+      .floor-table-wrap table {
+        min-width: 520px;
+      }
+      @media (max-width: 900px) {
+        .layout {
+          padding: 32px 22px 55px;
+        }
+        .stats {
+          grid-template-columns: repeat(2, 1fr);
+        }
+        .table-wrap {
+          overflow: auto;
+        }
+        table {
+          min-width: 790px;
+        }
+        .heading h1 {
+          font-size: 32px;
+        }
+      }
+      @media (max-width: 620px) {
+        .cellar-room {
+          padding: 50px 22px 28px;
+          border-radius: 190px 190px 14px 14px;
+        }
+        .topbar {
+          height: 60px;
+          padding: 0 17px;
+        }
+        .sync {
+          display: none;
+        }
+        .layout {
+          padding: 28px 15px 40px;
+        }
+        .heading {
+          align-items: start;
+          gap: 18px;
+          flex-direction: column;
+          margin-bottom: 20px;
+        }
+        .heading h1 {
+          font-size: 31px;
+        }
+        .heading p {
+          font-size: 14px;
+        }
+        .actions {
+          width: 100%;
+        }
+        .actions .btn {
+          flex: 1;
+          justify-content: center;
+          padding: 10px 8px;
+        }
+        .stats {
+          gap: 8px;
+          margin-bottom: 22px;
+        }
+        .stat {
+          padding: 12px;
+        }
+        .stat strong {
+          font-size: 19px;
+        }
+        .stat label {
+          font-size: 12px;
+        }
+        .stat-icon {
+          width: 30px;
+          height: 30px;
+        }
+        .toolbar {
+          align-items: stretch;
+          flex-direction: column;
+          gap: 13px;
+        }
+        .tabs {
+          gap: 18px;
+        }
+        .tools {
+          width: 100%;
+        }
+        .search {
+          flex: 1;
+        }
+        .search input {
+          width: 100%;
+        }
+        .tools select {
+          max-width: 130px;
+        }
+        .table-wrap {
+          display: none;
+        }
+        .mobile-card {
+          display: flex;
+          background: white;
+          border: 1px solid var(--line);
+          border-radius: 9px;
+          padding: 13px 12px;
+          align-items: center;
+          gap: 11px;
+          margin-bottom: 8px;
+        }
+        .mobile-card .bottle {
+          width: 22px;
+          height: 42px;
+        }
+        .mobile-card .bottle:before {
+          left: 38%;
+        }
+        .mobile-card .bottle:after {
+          top: 44%;
+          height: 27%;
+        }
+        .mc-main {
+          flex: 1;
+          min-width: 0;
+        }
+        .mc-top {
+          display: flex;
+          justify-content: space-between;
+          gap: 8px;
+          align-items: center;
+        }
+        .mc-top .wname {
+          white-space: nowrap;
+          overflow: hidden;
+          text-overflow: ellipsis;
+        }
+        .mc-sub {
+          font-size: 12px;
+          color: var(--muted);
+          margin-top: 4px;
+        }
+        .mc-bottom {
+          display: flex;
+          align-items: center;
+          justify-content: space-between;
+          margin-top: 8px;
+        }
+        .mc-bottom .window {
+          font-size: 12px;
+        }
+        .mobile-list {
+          display: block;
+        }
+        .detail {
+          padding: 18px;
+        }
+        .panel-head {
+          padding: 20px 18px;
+        }
+        .panel-actions {
+          padding: 15px 18px 19px;
+        }
+        .form,
+        .settings {
+          padding: 19px 18px;
+        }
+        .detail-grid {
+          grid-template-columns: 1fr 1fr;
+          gap: 14px;
+        }
+        .foot {
+          font-size: 12px;
+        }
+      }
+    </style>
+  </head>
 
-<body>
-  <div class="app">
-    <header class="topbar">
-      <div class="brand">
-        <div class="brand-mark">
-          <span>C</span>
-        </div>Cellar
-      </div>
-
-      <div class="top-right">
-        <div class="sync">
-          <span id="syncLabel">Connecting to Supabase…</span>
+  <body>
+    <div class="app">
+      <header class="topbar">
+        <div class="brand">
+          <div class="brand-mark">
+            <span>C</span>
+          </div>
+          Cellar
         </div>
 
-        <div class="user">
-          M
-        </div>
-      </div>
-    </header>
-
-    <main class="layout">
-      <section class="heading">
-        <div>
-          <div class="eyebrow">
-            Your collection
+        <div class="top-right">
+          <div class="sync">
+            <span id="syncLabel">Connecting to Supabase…</span>
           </div>
 
-          <h1>Roonbgl wine cellar</h1>
-
-          <p>A thoughtful inventory, ready for the right occasion.</p>
+          <div class="user">M</div>
         </div>
+      </header>
 
-        <div class="actions">
-          <button class="btn quiet" onclick="openSettings()">⚙ &nbsp;Connect database</button><button class=
-          "btn primary" onclick="openAdd()">＋ &nbsp;Add a wine</button>
-        </div>
-      </section>
-
-      <section class="stats">
-        <div class="stat">
+      <main class="layout">
+        <section class="heading">
           <div>
-            <label>Bottles in cellar</label><strong id="statBottles">—</strong>
-          </div><span class="stat-icon">♧</span>
-        </div>
+            <div class="eyebrow">Your collection</div>
 
-        <button type="button" class="stat stat-btn" id="drinkSoonBtn" aria-pressed="false" onclick="toggleStatFilter('soon')">
-          <div>
-            <label>Drink soon</label><strong id="statDrinkSoon">—</strong>
-          </div><span class="stat-icon">◉</span>
-        </button>
+            <h1>Roonbgl wine cellar</h1>
 
-        <button type="button" class="stat stat-btn" id="readyBtn" aria-pressed="false" onclick="toggleStatFilter('ready')">
-          <div>
-            <label>Ready to enjoy</label><strong id="statReady">—</strong>
-          </div><span class="stat-icon">⌁</span>
-        </button>
-
-        <button type="button" class="stat stat-btn" id="pastWindowBtn" aria-pressed="false" onclick="toggleStatFilter('past')">
-          <div>
-            <label>Past their window</label><strong id="statPast">—</strong>
-          </div><span class="stat-icon">◷</span>
-        </button>
-      </section>
-
-      <div class="toolbar">
-        <div class="tabs">
-          <button class="tab active" data-filter="cellar">In the cellar</button><button class="tab" data-filter=
-          "all">All wines</button><button class="tab" data-filter="history">Tasting history</button>
-        </div>
-
-        <div class="tools">
-          <div class="search">
-            <input id="search" placeholder="Search wines…" oninput="render()">
-          </div><select id="sort" onchange="render()">
-            <option value="winery">
-              Sort: Winery
-            </option>
-
-            <option value="type">
-              Wine type
-            </option>
-
-            <option value="end">
-              Drinking window
-            </option>
-
-            <option value="color">
-              Wine color
-            </option>
-
-            <option value="country">
-              Country
-            </option>
-
-            <option value="region">
-              Region
-            </option>
-          </select>
-        </div>
-      </div>
-
-      <div id="list"></div>
-
-      <div class="foot">
-        <span id="countLabel"></span><span>Cellar inventory · Updated just now</span>
-      </div>
-    </main>
-  </div>
-
-  <div class="overlay" id="detailOverlay" onclick="outsideClose(event,'detailOverlay')">
-    <section class="panel" id="detailPanel"></section>
-  </div>
-
-  <div class="overlay" id="addOverlay" onclick="outsideClose(event,'addOverlay')">
-    <section class="panel">
-      <div class="panel-head">
-        <div>
-          <div class="eyebrow">
-            Expand your collection
+            <p>A thoughtful inventory, ready for the right occasion.</p>
           </div>
 
-          <h2>Add a wine</h2>
-        </div><button class="close" onclick="closeOverlay('addOverlay')">×</button>
-      </div>
+          <div class="actions">
+            <button class="btn quiet" onclick="openSettings()">
+              ⚙ &nbsp;Connect database</button
+            ><button class="btn primary" onclick="openAdd()">
+              ＋ &nbsp;Add a wine
+            </button>
+          </div>
+        </section>
 
-      <form class="form" id="addForm">
-        <div class="form-grid">
-          <div class="span2">
-            <div class="scanbox">
-              <div style="font-size:22px;margin-bottom:5px">
-                ▧
-              </div><span id="scanText">Photograph or choose a label image to start</span><br>
-              <label for="labelFile">Scan wine label</label><input id="labelFile" type="file" accept="image/*" capture=
-              "environment" onchange="scanLabel(event)">
+        <section class="stats">
+          <div class="stat">
+            <div>
+              <label>Bottles in cellar</label
+              ><strong id="statBottles">—</strong>
+            </div>
+            <span class="stat-icon">♧</span>
+          </div>
+
+          <button
+            type="button"
+            class="stat stat-btn"
+            id="drinkSoonBtn"
+            aria-pressed="false"
+            onclick="toggleStatFilter('soon')"
+          >
+            <div>
+              <label>Drink soon</label><strong id="statDrinkSoon">—</strong>
+            </div>
+            <span class="stat-icon">◉</span>
+          </button>
+
+          <button
+            type="button"
+            class="stat stat-btn"
+            id="readyBtn"
+            aria-pressed="false"
+            onclick="toggleStatFilter('ready')"
+          >
+            <div>
+              <label>Ready to enjoy</label><strong id="statReady">—</strong>
+            </div>
+            <span class="stat-icon">⌁</span>
+          </button>
+
+          <button
+            type="button"
+            class="stat stat-btn"
+            id="pastWindowBtn"
+            aria-pressed="false"
+            onclick="toggleStatFilter('past')"
+          >
+            <div>
+              <label>Past their window</label><strong id="statPast">—</strong>
+            </div>
+            <span class="stat-icon">◷</span>
+          </button>
+        </section>
+
+        <div class="toolbar">
+          <div class="tabs">
+            <button class="tab active" data-filter="cellar">
+              In the cellar</button
+            ><button class="tab" data-filter="all">All wines</button
+            ><button class="tab" data-filter="history">Tasting history</button
+            ><button class="tab" data-filter="map">Cellar map</button>
+          </div>
+
+          <div class="tools">
+            <div class="search">
+              <input
+                id="search"
+                placeholder="Search wines…"
+                oninput="render()"
+              />
+            </div>
+            <select id="sort" onchange="render()">
+              <option value="winery">Sort: Winery</option>
+
+              <option value="type">Wine type</option>
+
+              <option value="end">Drinking window</option>
+
+              <option value="color">Wine color</option>
+
+              <option value="country">Country</option>
+
+              <option value="region">Region</option>
+            </select>
+          </div>
+        </div>
+
+        <div id="list"></div>
+
+        <div class="foot">
+          <span id="countLabel"></span
+          ><span>Cellar inventory · Updated just now</span>
+        </div>
+      </main>
+    </div>
+
+    <div
+      class="overlay"
+      id="detailOverlay"
+      onclick="outsideClose(event, 'detailOverlay')"
+    >
+      <section class="panel" id="detailPanel"></section>
+    </div>
+
+    <div
+      class="overlay"
+      id="addOverlay"
+      onclick="outsideClose(event, 'addOverlay')"
+    >
+      <section class="panel">
+        <div class="panel-head">
+          <div>
+            <div class="eyebrow">Expand your collection</div>
+
+            <h2>Add a wine</h2>
+          </div>
+          <button class="close" onclick="closeOverlay('addOverlay')">×</button>
+        </div>
+
+        <form class="form" id="addForm">
+          <div class="form-grid">
+            <div class="span2">
+              <div class="scanbox">
+                <div style="font-size: 22px; margin-bottom: 5px">▧</div>
+                <span id="scanText"
+                  >Photograph or choose a label image to start</span
+                ><br />
+                <label for="labelFile">Scan wine label</label
+                ><input
+                  id="labelFile"
+                  type="file"
+                  accept="image/*"
+                  capture="environment"
+                  onchange="scanLabel(event)"
+                />
+              </div>
+            </div>
+
+            <div>
+              <label>Vintage</label
+              ><input name="vintage" placeholder="e.g. 2019" />
+            </div>
+
+            <div>
+              <label>Winery</label
+              ><input name="winery" required="" placeholder="Producer name" />
+            </div>
+
+            <div class="span2">
+              <label>Wine name</label
+              ><input
+                name="name"
+                required=""
+                placeholder="Cuvée or bottle name"
+              />
+            </div>
+
+            <div>
+              <label>Wine type / variety</label
+              ><input name="type" required="" placeholder="e.g. Zinfandel" />
+            </div>
+
+            <div>
+              <label>Wine color</label
+              ><select name="color">
+                <option value="red">Red</option>
+
+                <option value="white">White</option>
+
+                <option value="rose">Rosé</option>
+
+                <option value="fortified">Fortified</option>
+              </select>
+            </div>
+
+            <div>
+              <label>Quantity</label
+              ><input name="quantity" type="number" min="0" value="1" />
+            </div>
+
+            <div>
+              <label>Price / value</label
+              ><input
+                name="price"
+                type="number"
+                min="0"
+                step="0.01"
+                placeholder="Optional"
+              />
+            </div>
+
+            <div>
+              <label>Country</label
+              ><input name="country" placeholder="Country" />
+            </div>
+
+            <div>
+              <label>Source</label
+              ><input name="source" placeholder="Place purchased from" />
+            </div>
+
+            <div>
+              <label>Region / appellation</label
+              ><input name="region" placeholder="Region" />
+            </div>
+
+            <div>
+              <label>Drink from</label
+              ><input name="start" type="number" placeholder="2024" />
+            </div>
+
+            <div>
+              <label>Drink through</label
+              ><input name="end" type="number" placeholder="2032" />
+            </div>
+
+            <div class="span2">
+              <label>Cellar location</label
+              ><input
+                name="location"
+                placeholder="Floor, rack, and position (or just Floor)"
+              />
+            </div>
+
+            <div class="span2" id="secondLocationWrap" hidden="">
+              <label>Storage Location 2</label
+              ><input name="location2" placeholder="Second bottle location" />
+            </div>
+
+            <div class="span2">
+              <label>Critics tasting notes</label>
+              <textarea name="critics" placeholder="Optional notes"></textarea>
             </div>
           </div>
 
+          <div class="form-actions">
+            <button
+              class="btn"
+              type="button"
+              onclick="closeOverlay('addOverlay')"
+            >
+              Cancel</button
+            ><button class="btn primary">Save wine</button>
+          </div>
+        </form>
+      </section>
+    </div>
+
+    <div
+      class="overlay"
+      id="settingsOverlay"
+      onclick="outsideClose(event, 'settingsOverlay')"
+    >
+      <section class="panel">
+        <div class="panel-head">
           <div>
-            <label>Vintage</label><input name="vintage" placeholder="e.g. 2019">
+            <div class="eyebrow">Live cellar data</div>
+
+            <h2>Connect Supabase</h2>
           </div>
-
-          <div>
-            <label>Winery</label><input name="winery" required="" placeholder="Producer name">
-          </div>
-
-          <div class="span2">
-            <label>Wine name</label><input name="name" required="" placeholder="Cuvée or bottle name">
-          </div>
-
-          <div>
-            <label>Wine type / variety</label><input name="type" required="" placeholder="e.g. Zinfandel">
-          </div>
-
-          <div>
-            <label>Wine color</label><select name="color">
-              <option value="red">
-                Red
-              </option>
-
-              <option value="white">
-                White
-              </option>
-
-              <option value="rose">
-                Rosé
-              </option>
-            </select>
-          </div>
-
-          <div>
-            <label>Quantity</label><input name="quantity" type="number" min="0" value="1">
-          </div>
-
-          <div>
-            <label>Price / value</label><input name="price" type="number" min="0" step="0.01" placeholder="Optional">
-          </div>
-
-          <div>
-            <label>Country</label><input name="country" placeholder="Country">
-          </div>
-
-          <div>
-            <label>Source</label><input name="source" placeholder="Place purchased from">
-          </div>
-
-          <div>
-            <label>Region / appellation</label><input name="region" placeholder="Region">
-          </div>
-
-          <div>
-            <label>Drink from</label><input name="start" type="number" placeholder="2024">
-          </div>
-
-          <div>
-            <label>Drink through</label><input name="end" type="number" placeholder="2032">
-          </div>
-
-          <div class="span2">
-            <label>Cellar location</label><input name="location" placeholder=
-            "Floor, rack, and position (or just Floor)">
-          </div>
-
-          <div class="span2" id="secondLocationWrap" hidden="">
-            <label>Storage Location 2</label><input name="location2" placeholder="Second bottle location">
-          </div>
-
-          <div class="span2">
-            <label>Critics tasting notes</label>
-            <textarea name="critics" placeholder="Optional notes">
-</textarea>
-          </div>
+          <button class="close" onclick="closeOverlay('settingsOverlay')">
+            ×
+          </button>
         </div>
 
-        <div class="form-actions">
-          <button class="btn" type="button" onclick="closeOverlay('addOverlay')">Cancel</button><button class=
-          "btn primary">Save wine</button>
+        <div class="settings">
+          <p>
+            Enter your project URL, anon key, and table names. The wine table
+            should contain the cellar inventory; the tasting table stores
+            personal notes, stars, and buy again flags. Column mapping is
+            handled automatically for common field names.
+          </p>
+
+          <div class="form-grid">
+            <div class="span2">
+              <label>Project URL</label
+              ><input
+                id="sbUrl"
+                value="https://xtyxzzqiiiivgbuqqntr.supabase.co"
+                placeholder="https://your-project.supabase.co"
+              />
+            </div>
+
+            <div class="span2">
+              <label>Anon public key</label
+              ><input
+                id="sbKey"
+                value="sb_publishable_D2pdjC5eBM7AYsjdXt0VGg_7DyuuOn3"
+                placeholder="sb_publishable_…"
+                type="password"
+              />
+            </div>
+
+            <div>
+              <label>Wine table (Wine2)</label
+              ><input id="wineTable" value="Wine2" />
+            </div>
+
+            <div>
+              <label>Tasting table</label
+              ><input id="tastingTable" value="Tastings" />
+            </div>
+          </div>
+
+          <div class="form-actions">
+            <button class="btn" onclick="disconnect()">Use demo cellar</button
+            ><button class="btn primary" onclick="connect()">Connect</button>
+          </div>
         </div>
-      </form>
-    </section>
-  </div>
+      </section>
+    </div>
 
-  <div class="overlay" id="settingsOverlay" onclick="outsideClose(event,'settingsOverlay')">
-    <section class="panel">
-      <div class="panel-head">
-        <div>
-          <div class="eyebrow">
-            Live cellar data
-          </div>
+    <div class="toast" id="toast"></div>
+    <script type="text/javascript">
+      const demo = [
+        {
+          id: "1",
+          vintage: 2016,
+          winery: "Château La Fleur-Pétrus",
+          name: "Pomerol",
+          type: "Red",
+          color: "red",
+          quantity: 3,
+          country: "France",
+          region: "Pomerol, Bordeaux",
+          start: 2022,
+          end: 2032,
+          location: "Cellar · Rack A3 · Slot 08",
+          critics:
+            "Silky and layered, with ripe plum, truffle and finely textured tannins. A long, graceful finish.",
+          value: 285,
+        },
+        {
+          id: "2",
+          vintage: 2019,
+          winery: "Domaine Leflaive",
+          name: "Puligny-Montrachet 1er Cru",
+          type: "White",
+          color: "white",
+          quantity: 2,
+          country: "France",
+          region: "Puligny-Montrachet, Burgundy",
+          start: 2023,
+          end: 2029,
+          location: "Cellar · Rack B1 · Slot 12",
+          critics:
+            "Precise citrus and white flowers, opening into hazelnut and mineral depth.",
+          value: 175,
+        },
+        {
+          id: "3",
+          vintage: 2018,
+          winery: "Ridge Vineyards",
+          name: "Monte Bello",
+          type: "Red",
+          color: "red",
+          quantity: 6,
+          country: "United States",
+          region: "Santa Cruz Mountains, California",
+          start: 2025,
+          end: 2045,
+          location: "Cellar · Rack C2 · Slot 04",
+          critics:
+            "Blackcurrant, cedar and mountain herbs with beautifully integrated structure.",
+          value: 210,
+        },
+        {
+          id: "4",
+          vintage: 2021,
+          winery: "Domaine Tempier",
+          name: "Bandol Rosé",
+          type: "Rosé",
+          color: "rose",
+          quantity: 4,
+          country: "France",
+          region: "Bandol, Provence",
+          start: 2022,
+          end: 2026,
+          location: "Floor",
+          critics:
+            "Wild strawberry, citrus peel and savory herbs; generous and refreshing.",
+          value: 36,
+        },
+        {
+          id: "5",
+          vintage: 2014,
+          winery: "Bollinger",
+          name: "La Grande Année",
+          type: "Sparkling",
+          color: "white",
+          quantity: 1,
+          country: "France",
+          region: "Champagne",
+          start: 2021,
+          end: 2027,
+          location: "Cellar · Rack D1 · Slot 02",
+          critics:
+            "Toasted brioche, orchard fruit and a fine, persistent bead.",
+          value: 190,
+        },
+        {
+          id: "6",
+          vintage: 2015,
+          winery: "Caymus Vineyards",
+          name: "Special Selection Cabernet",
+          type: "Red",
+          color: "red",
+          quantity: 0,
+          country: "United States",
+          region: "Napa Valley, California",
+          start: 2021,
+          end: 2025,
+          location: "Cellar · Rack A1 · Slot 03",
+          critics:
+            "Dark cherry, cocoa and vanilla with a broad, polished finish.",
+          value: 0,
+        },
+      ];
+      let wines = [],
+        tastings = [],
+        filter = "cellar",
+        statFilter = "",
+        activeWine = null,
+        editingWineId = null,
+        supa = null,
+        cfg = null;
 
-          <h2>Connect Supabase</h2>
-        </div><button class="close" onclick="closeOverlay('settingsOverlay')">×</button>
-      </div>
-
-      <div class="settings">
-        <p>Enter your project URL, anon key, and table names. The wine table should contain the cellar inventory; the
-        tasting table stores personal notes, stars, and buy again flags. Column mapping is handled automatically for
-        common field names.</p>
-
-        <div class="form-grid">
-          <div class="span2">
-            <label>Project URL</label><input id="sbUrl" value="https://xtyxzzqiiiivgbuqqntr.supabase.co" placeholder=
-            "https://your-project.supabase.co">
-          </div>
-
-          <div class="span2">
-            <label>Anon public key</label><input id="sbKey" value="sb_publishable_D2pdjC5eBM7AYsjdXt0VGg_7DyuuOn3"
-            placeholder="sb_publishable_…" type="password">
-          </div>
-
-          <div>
-            <label>Wine table (Wine2)</label><input id="wineTable" value="Wine2">
-          </div>
-
-          <div>
-            <label>Tasting table</label><input id="tastingTable" value="Tastings">
-          </div>
-        </div>
-
-        <div class="form-actions">
-          <button class="btn" onclick="disconnect()">Use demo cellar</button><button class="btn primary" onclick=
-          "connect()">Connect</button>
-        </div>
-      </div>
-    </section>
-  </div>
-
-  <div class="toast" id="toast"></div><script type="text/javascript">
-
-const demo=[{id:'1',vintage:2016,winery:'Château La Fleur-Pétrus',name:'Pomerol',type:'Red',color:'red',quantity:3,country:'France',region:'Pomerol, Bordeaux',start:2022,end:2032,location:'Cellar · Rack A3 · Slot 08',critics:'Silky and layered, with ripe plum, truffle and finely textured tannins. A long, graceful finish.',value:285},{id:'2',vintage:2019,winery:'Domaine Leflaive',name:'Puligny-Montrachet 1er Cru',type:'White',color:'white',quantity:2,country:'France',region:'Puligny-Montrachet, Burgundy',start:2023,end:2029,location:'Cellar · Rack B1 · Slot 12',critics:'Precise citrus and white flowers, opening into hazelnut and mineral depth.',value:175},{id:'3',vintage:2018,winery:'Ridge Vineyards',name:'Monte Bello',type:'Red',color:'red',quantity:6,country:'United States',region:'Santa Cruz Mountains, California',start:2025,end:2045,location:'Cellar · Rack C2 · Slot 04',critics:'Blackcurrant, cedar and mountain herbs with beautifully integrated structure.',value:210},{id:'4',vintage:2021,winery:'Domaine Tempier',name:'Bandol Rosé',type:'Rosé',color:'rose',quantity:4,country:'France',region:'Bandol, Provence',start:2022,end:2026,location:'Floor',critics:'Wild strawberry, citrus peel and savory herbs; generous and refreshing.',value:36},{id:'5',vintage:2014,winery:'Bollinger',name:'La Grande Année',type:'Sparkling',color:'white',quantity:1,country:'France',region:'Champagne',start:2021,end:2027,location:'Cellar · Rack D1 · Slot 02',critics:'Toasted brioche, orchard fruit and a fine, persistent bead.',value:190},{id:'6',vintage:2015,winery:'Caymus Vineyards',name:'Special Selection Cabernet',type:'Red',color:'red',quantity:0,country:'United States',region:'Napa Valley, California',start:2021,end:2025,location:'Cellar · Rack A1 · Slot 03',critics:'Dark cherry, cocoa and vanilla with a broad, polished finish.',value:0}];
-  let wines=[], tastings=[], filter='cellar', activeWine=null, editingWineId=null, supa=null, cfg=null;
-
-const alias={vintage:['vintage','year'],winery:['winery','producer','producer_name'],name:['wine_name','name','cuvée','cuvee','label'],type:['wine_type','type','category'],quantity:['quantity','qty','bottles','count'],country:['country'],source:['source','purchase_source','shop'],region:['region','appellation','region_appellation','region_appelation'],start:['drinking_window_start','drink_from','start_year','window_start'],end:['drinking_window_end','drink_through','end_year','window_end'],location:['location','cellar_location','bottle_location','storage_location'],location2:['location2','storage_location_2','bottle_location_2'],critics:['critics_tasting_notes','critic_notes','tasting_notes','notes','industry_decsription'],value:['value','market_value','price'],color:['color','wine_color']};
-  const fieldKey=k=>String(k).toLowerCase().replace(/[^a-z0-9]/g,'');
-  const pick=(o,k,d='')=>{const wanted=new Set([...(alias[k]||[]),k].map(fieldKey));
-  for(const [name,value] of Object.entries(o))if(wanted.has(fieldKey(name))&&value!==undefined&&value!==null)return value;
-  return d};
-  function norm(row){let w={...row};
-  for(const k of Object.keys(alias))w[k]=pick(row,k,k==='quantity'?0:'');
-  w.id=row.id??crypto.randomUUID();
-  w.vintage=Number(w.vintage)||'';
-  w.quantity=Number(w.quantity)||0;
-  w.start=Number(w.start)||0;
-  w.end=Number(w.end)||0;
-  w.value=Number(w.value)||0;
-  w.type=String(w.type||'Red');
-  w.color=String(w.color||(/white|sparkling/i.test(w.type)?'white':/ros/i.test(w.type)?'rose':'red')).toLowerCase();
-  w.color=/ros/.test(w.color)?'rose':/white|yellow/.test(w.color)?'white':'red';
-  w.location2=String(w.location2||'');
-  return w}function locationText(w){return [w.location,w.quantity>=2?w.location2:''].filter(Boolean).map(escapeHtml).join(' · ')||'—'}function priceRating(value){const p=Number(value);if(!Number.isFinite(p)||p<=0)return'—';return'$'.repeat(p<=25?1:p<=50?2:p<=100?3:p<=200?4:p<=500?5:6)}function status(w){let y=new Date().getFullYear(),start=Number(w.start),end=Number(w.end);if(!start||!end)return'green';if(y<start)return'yellow';if(y>end)return'red';return y>=end-2?'yellow':'green'}function isDrinkSoon(w){const y=new Date().getFullYear(),start=Number(w.start),end=Number(w.end);return Number(w.quantity)>0&&!!start&&!!end&&y>=start&&y<=end&&y>=end-2}function fmtDate(y){return y?String(y):'—'}function escapeHtml(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}function toggleStatFilter(target){if(filter===target){filter='cellar';document.querySelector('.tab[data-filter="cellar"]')?.classList.add('active')}else{filter=target;document.querySelector('.tab.active')?.classList.remove('active')}render();document.querySelector('.toolbar')?.scrollIntoView({behavior:'smooth',block:'nearest'})}function render(){let q=document.getElementById('search').value.toLowerCase(),arr=[...wines];if(filter==='cellar')arr=arr.filter(w=>Number(w.quantity)>=1&&!!(String(w.location||'').trim()||String(w.location2||'').trim()));if(filter==='history')arr=arr.filter(w=>w.quantity<=0||tastings.some(t=>String(t.wineId)===String(w.id)));if(filter==='ready')arr=arr.filter(w=>w.quantity>0&&status(w)==='green');if(filter==='past')arr=arr.filter(w=>w.quantity>0&&status(w)==='red');if(filter==='soon')arr=arr.filter(isDrinkSoon);arr=arr.filter(w=>`${w.winery} ${w.name} ${w.region} ${w.country} ${w.type} ${w.color}`.toLowerCase().includes(q));let key=document.getElementById('sort').value;arr.sort((a,b)=>String(key==='end'?a.end:a[key]||'').localeCompare(String(key==='end'?b.end:b[key]||''),undefined,{numeric:true}));const l=document.getElementById('list'),emptyMsg=filter==='ready'?'No wines ready to enjoy.':filter==='past'?'No wines past their drinking window.':filter==='soon'?'No wines are nearing the end of their drinking window.':'';l.innerHTML=emptyMsg&&!arr.length?`<div class="empty-state">${emptyMsg}</div>`:`<div class="table-wrap"><table><thead><tr><th>Wine</th><th>Type</th><th>Region</th><th>In cellar</th><th>Drinking window</th><th>Location</th><th></th></tr></thead><tbody>${arr.map(row).join('')}</tbody></table></div><div class="mobile-list">${arr.map(mobileRow).join('')}</div>`;const suffix=filter==='ready'?' ready to enjoy':filter==='past'?' past their drinking window':filter==='soon'?' to drink soon':'';document.getElementById('countLabel').textContent=`Showing ${arr.length} ${arr.length===1?'wine':'wines'}${suffix}`;document.getElementById('readyBtn')?.classList.toggle('active',filter==='ready');document.getElementById('readyBtn')?.setAttribute('aria-pressed',String(filter==='ready'));document.getElementById('pastWindowBtn')?.classList.toggle('active',filter==='past');document.getElementById('pastWindowBtn')?.setAttribute('aria-pressed',String(filter==='past'));document.getElementById('drinkSoonBtn')?.classList.toggle('active',filter==='soon');document.getElementById('drinkSoonBtn')?.setAttribute('aria-pressed',String(filter==='soon'));document.getElementById('statBottles').textContent=wines.reduce((s,w)=>s+w.quantity,0);document.getElementById('statDrinkSoon').textContent=wines.filter(isDrinkSoon).length;document.getElementById('statReady').textContent=wines.filter(w=>w.quantity>0&&status(w)==='green').length;document.getElementById('statPast').textContent=wines.filter(w=>w.quantity>0&&status(w)==='red').length}
-function row(w){let s=status(w);return `<tr onclick="showDetail('${w.id}')"><td><div class="winecell"><i class="bottle ${w.color}"></i><div><div class="vintage">${escapeHtml(w.vintage||'NV')}</div><div class="wname">${escapeHtml(w.name)}</div><div class="producer">${escapeHtml(w.winery)}</div></div></div></td><td><span class="badge ${w.color}">${escapeHtml(w.type)}</span></td><td><div class="type">${escapeHtml(w.region)}</div><div class="producer">${escapeHtml(w.country)}</div></td><td class="quantity">${w.quantity} <span style="font-weight:400;color:#999">btl</span></td><td class="window"><i class="w-dot ${s}"></i>${fmtDate(w.start)} – ${fmtDate(w.end)}</td><td class="location">${locationText(w)}</td><td class="arrow">›</td></tr>`}function mobileRow(w){let s=status(w);return `<article class="mobile-card" onclick="showDetail('${w.id}')"><i class="bottle ${w.color}"></i><div class="mc-main"><div class="mc-top"><div class="wname">${escapeHtml(w.name)}</div><span class="badge ${w.color}">${escapeHtml(w.type)}</span></div><div class="mc-sub">${escapeHtml(w.vintage||'NV')} · ${escapeHtml(w.winery)} · ${escapeHtml(w.region)}</div><div class="mc-bottom"><span class="window"><i class="w-dot ${s}"></i>${fmtDate(w.start)} – ${fmtDate(w.end)}</span><span class="quantity">${w.quantity} btl &nbsp;›</span></div></div></article>`}document.querySelectorAll('.tab').forEach(t=>t.onclick=()=>{document.querySelector('.tab.active')?.classList.remove('active');t.classList.add('active');filter=t.dataset.filter;render()});
-function showDetail(id){let w=wines.find(x=>String(x.id)===String(id));if(!w)return;activeWine=w;let s=status(w),notes=tastings.filter(t=>String(t.wineId)===String(w.id));document.getElementById('detailPanel').innerHTML=`<div class="panel-head"><div><div class="eyebrow">Cellar record · ${escapeHtml(w.vintage||'NV')}</div><h2>${escapeHtml(w.name)}</h2></div><button class="close" onclick="closeOverlay('detailOverlay')">×</button></div><div class="detail"><div class="detail-title"><i class="bottle ${w.color}"></i><div><h3>${escapeHtml(w.winery)}</h3><div class="producer">${escapeHtml(w.type)} · ${escapeHtml(w.country)}</div></div></div><div class="detail-grid"><div><div class="field-label">Vintage</div><div class="field-value">${escapeHtml(w.vintage||'Non-vintage')}</div></div><div><div class="field-label">Quantity</div><div class="field-value">${w.quantity} bottles</div></div><div><div class="field-label">Price</div><div class="field-value">${priceRating(w.value)}</div></div><div><div class="field-label">Wine type</div><div class="field-value">${escapeHtml(w.type)}</div></div><div><div class="field-label">Region / appellation</div><div class="field-value">${escapeHtml(w.region||'—')}</div></div><div><div class="field-label">Country</div><div class="field-value">${escapeHtml(w.country||'—')}</div></div><div><div class="field-label">Source</div><div class="field-value">${escapeHtml(w.source||'—')}</div></div><div><div class="field-label">Cellar location</div><div class="field-value">${locationText(w)}</div></div></div><div class="drinking ${s}"><i class="w-dot ${s}"></i><div><strong>Drinking window &nbsp; ${fmtDate(w.start)} — ${fmtDate(w.end)}</strong><br><span>${s==='green'?'Within its drinking window':s==='yellow'?'Approaching the end of its window':'Past the recommended drinking window'}</span></div></div><div class="notes-block"><h4>Critics’ tasting notes</h4><p>${escapeHtml(w.critics||'No critics notes recorded.')}</p></div><div class="notes-block"><h4>Personal drinking notes ${notes.length?`<span style="font-weight:400;color:#999">· ${notes.length}</span>`:''}</h4>${notes.length?`<div class="personal-list">${notes.map(t=>`<div class="personal-note">${escapeHtml(t.note)}<small>${escapeHtml(t.date)} · ${'★'.repeat(t.stars||0)}${t.buyAgain?' · Buy again':''}</small></div>`).join('')}</div>`:`<p>No personal notes yet. Add one after opening a bottle.</p>`}</div></div><div class="panel-actions"><div style="display:flex;align-items:center;gap:9px"><button class="btn" onclick="openEdit('${w.id}')">Edit wine</button><button class="btn" onclick="openTasting()">＋ Add drinking note</button></div><button class="btn primary" onclick="closeOverlay('detailOverlay')">Done</button></div>`;document.getElementById('detailOverlay').classList.add('show')}
-function closeOverlay(id){document.getElementById(id).classList.remove('show')}function outsideClose(e,id){if(e.target.id===id)closeOverlay(id)}function openAdd(){editingWineId=null;document.getElementById('addForm').reset();document.getElementById('secondLocationWrap').hidden=true;document.querySelector('#addOverlay .panel-head h2').textContent='Add a wine';document.querySelector('#addForm button.primary').textContent='Save wine';document.getElementById('addOverlay').classList.add('show')}function openEdit(id){const w=wines.find(x=>String(x.id)===String(id));if(!w)return;editingWineId=w.id;const f=document.getElementById('addForm');f.elements.vintage.value=w.vintage||'';f.elements.winery.value=w.winery||'';f.elements.name.value=w.name||'';f.elements.type.value=w.type||'';f.elements.color.value=w.color||'red';f.elements.quantity.value=w.quantity??0;f.elements.price.value=w.value||'';f.elements.country.value=w.country||'';f.elements.source.value=w.source||'';f.elements.region.value=w.region||'';f.elements.start.value=w.start||'';f.elements.end.value=w.end||'';f.elements.location.value=w.location||'';f.elements.location2.value=w.location2||'';document.getElementById('secondLocationWrap').hidden=Number(w.quantity)<2;f.elements.critics.value=w.critics||'';document.querySelector('#addOverlay .panel-head h2').textContent='Edit wine';document.querySelector('#addForm button.primary').textContent='Save changes';document.getElementById('addOverlay').classList.add('show')}function scanLabel(e){let f=e.target.files[0];if(f)document.getElementById('scanText').textContent=`${f.name} selected · enter or verify the label details below`}
-document.querySelector('#addForm [name=quantity]').addEventListener('input',e=>{const show=Number(e.target.value)>=2,wrap=document.getElementById('secondLocationWrap');wrap.hidden=!show;if(!show)document.querySelector('#addForm [name=location2]').value=''});document.getElementById('addForm').onsubmit=async e=>{e.preventDefault();let d=Object.fromEntries(new FormData(e.target)),wasEditing=editingWineId!==null;let w=norm({id:wasEditing?editingWineId:crypto.randomUUID(),vintage:d.vintage,winery:d.winery,wine_name:d.name,type:d.type,quantity:d.quantity,country:d.country,source:d.source,region:d.region,drinking_window_start:d.start,drinking_window_end:d.end,location:d.location,location2:Number(d.quantity)>=2?d.location2:'',critics_tasting_notes:d.critics,Price:d.price,'Wine Color':d.color});if(supa){try{const saved=wasEditing?await updateWine(w):await insertWine(w);if(saved?.[0])w=norm(saved[0])}catch(err){toast('Wine not saved: '+err.message);return}}if(wasEditing){const i=wines.findIndex(x=>String(x.id)===String(editingWineId));if(i>=0)wines[i]=w}else wines.push(w);closeOverlay('addOverlay');editingWineId=null;render();if(wasEditing)showDetail(w.id);toast(wasEditing?'Wine updated':'Wine added to your cellar')};
-function openTasting(){if(!activeWine)return;const panel=document.getElementById('detailPanel');panel.innerHTML=`<div class="panel-head"><div><div class="eyebrow">A bottle enjoyed</div><h2>Drinking notes</h2></div><button class="close" onclick="showDetail('${activeWine.id}')">×</button></div><form class="form" id="tastingForm"><div class="form-grid"><div class="span2"><label>Personal notes</label><textarea name="note" required placeholder="What stood out? Who shared it? What did you pair it with?"></textarea></div><div><label>Your rating</label><select name="stars" id="rating"><option value="5">★★★★★ · Exceptional</option><option value="4">★★★★ · Excellent</option><option value="3">★★★ · Good</option><option value="2">★★ · Fair</option><option value="1">★ · Poor</option></select></div><div><label>Date enjoyed</label><input name="date" type="date" value="${new Date().toISOString().slice(0,10)}"></div><div class="span2"><label><input type="checkbox" name="buyAgain" style="width:auto;margin-right:7px">Buy this wine again</label><small style="color:#999">Available for ratings of 4 stars or more.</small></div></div><div class="form-actions"><button type="button" class="btn" onclick="showDetail('${activeWine.id}')">Cancel</button><button class="btn primary">Save tasting</button></div></form>`;document.getElementById('tastingForm').onsubmit=saveTasting}async function saveTasting(e){e.preventDefault();let f=new FormData(e.target),stars=Number(f.get('stars')),t={id:crypto.randomUUID(),wineId:activeWine.id,date:f.get('date'),note:f.get('note'),stars,buyAgain:stars>=4&&!!f.get('buyAgain')};let saveOk=true;if(supa)try{await insertTasting(t)}catch(err){saveOk=false;toast('Database save failed: '+err.message)}tastings.push(t);showDetail(activeWine.id);render();if(saveOk)toast('Tasting note saved')}
-function toast(s){let t=document.getElementById('toast');t.textContent=s;t.classList.add('show');setTimeout(()=>t.classList.remove('show'),2800)}function openSettings(){if(cfg){document.getElementById('sbUrl').value=cfg.url;document.getElementById('sbKey').value=cfg.key;document.getElementById('wineTable').value=cfg.wineTable;document.getElementById('tastingTable').value=cfg.tastingTable}document.getElementById('settingsOverlay').classList.add('show')}
-async function connect(){let url=document.getElementById('sbUrl').value.trim().replace(/\/$/,''),key=document.getElementById('sbKey').value.trim(),wineTable=document.getElementById('wineTable').value.trim()||'Wine2',tastingTable=document.getElementById('tastingTable').value.trim()||'Tastings';if(!url||!key){toast('Enter a project URL and anon key');return}cfg={url,key,wineTable,tastingTable};try{let data=await api(wineTable,'?select=*');wines=data.map(norm);let tastingError='';try{tastings=(await api(tastingTable,'?select=*')).map(t=>({id:t.id,wineId:t['Wine ID']??t.wine_id??'',date:t['Date Drank']??t.date??t.created_at?.slice(0,10),note:t['Personal Notes']??t.note??t.notes??'',stars:Number(t.Rating??t.stars??t.rating??0),buyAgain:!!(t['Buy Again']??t.buy_again??t.buyAgain)}))}catch(err){tastings=[];tastingError=err.message}supa=true;localStorage.setItem('cellarConfig',JSON.stringify(cfg));document.getElementById('syncLabel').textContent=tastingError?'Wine2 connected · Tasting unavailable':'Supabase connected';closeOverlay('settingsOverlay');render();toast(tastingError?`Wine2 connected (${wines.length} rows); Tasting failed: ${tastingError}`:`Connected · ${wines.length} wines loaded`)}catch(err){supa=null;document.getElementById('syncLabel').textContent='Supabase unavailable';toast('Could not connect: '+err.message)}}async function api(table,query,method='GET',body){let r=await fetch(`${cfg.url}/rest/v1/${encodeURIComponent(table)}${query}`,{method,headers:{apikey:cfg.key,Authorization:`Bearer ${cfg.key}`,Accept:'application/json','Content-Type':'application/json',Prefer:'return=representation'},body:body?JSON.stringify(body):undefined});if(!r.ok)throw Error((await r.text()).slice(0,160));return r.json()}function winePayload(w){return {'Winery':w.winery,'Wine Name':w.name,'Vintage':w.vintage||null,'Wine Type':w.type,'Country':w.country||null,'Source':w.source||null,'Region / Appelation':w.region||null,'Quantity':w.quantity,'Price':w.value||null,'Storage Location':w.location||null,'Storage Location 2':w.quantity>=2?(w.location2||null):null,'Drinking Window Start':w.start||null,'Drinking Window End':w.end||null,'Wine Color':w.color,'Industry Decsription':w.critics||null}}async function insertWine(w){return api(cfg.wineTable,'','POST',winePayload(w))}async function updateWine(w){return api(cfg.wineTable,`?id=eq.${encodeURIComponent(w.id)}`,'PATCH',winePayload(w))}async function insertTasting(t){await api(cfg.tastingTable,'','POST',{'Wine ID':t.wineId,'Date Drank':t.date,'Rating':t.stars,'Personal Notes':t.note,'Buy Again':t.buyAgain})}function disconnect(){supa=null;cfg=null;wines=demo.map(x=>({...x}));tastings=[{id:'t1',wineId:'6',date:'2025-11-14',note:'Opened for a birthday dinner. Plush dark fruit, very smooth, paired beautifully with grilled lamb.',stars:5,buyAgain:true}];localStorage.removeItem('cellarConfig');document.getElementById('syncLabel').textContent='Demo cellar';closeOverlay('settingsOverlay');render();toast('Showing demo cellar')};(async()=>{const defaults={url:'https://xtyxzzqiiiivgbuqqntr.supabase.co',key:'sb_publishable_D2pdjC5eBM7AYsjdXt0VGg_7DyuuOn3',wineTable:'Wine2',tastingTable:'Tastings'};let saved=localStorage.getItem('cellarConfig');try{cfg=saved?JSON.parse(saved):defaults;if(cfg.tastingTable==='Tasting')cfg.tastingTable='Tastings';document.getElementById('sbUrl').value=cfg.url;document.getElementById('sbKey').value=cfg.key;document.getElementById('wineTable').value=cfg.wineTable;document.getElementById('tastingTable').value=cfg.tastingTable;render();connect()}catch{}})();
-
-  </script>
-</body>
-</html>
-.repeat(p<=25?1:p<=50?2:p<=100?3:p<=200?4:p<=500?5:6)}function status(w){let y=new Date().getFullYear(),start=Number(w.start),end=Number(w.end);if(!start||!end)return'green';if(y<start)return'yellow';if(y>end)return'red';return y>=end-2?'yellow':'green'}function isDrinkSoon(w){const y=new Date().getFullYear(),start=Number(w.start),end=Number(w.end);return Number(w.quantity)>0&&!!start&&!!end&&y>=start&&y<=end&&y>=end-2}function fmtDate(y){return y?String(y):'—'}function escapeHtml(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}function toggleStatFilter(target){if(filter===target){filter='cellar';document.querySelector('.tab[data-filter="cellar"]')?.classList.add('active')}else{filter=target;document.querySelector('.tab.active')?.classList.remove('active')}render();document.querySelector('.toolbar')?.scrollIntoView({behavior:'smooth',block:'nearest'})}function render(){let q=document.getElementById('search').value.toLowerCase(),arr=[...wines];if(filter==='cellar')arr=arr.filter(w=>Number(w.quantity)>=1&&!!(String(w.location||'').trim()||String(w.location2||'').trim()));if(filter==='history')arr=arr.filter(w=>w.quantity<=0||tastings.some(t=>String(t.wineId)===String(w.id)));if(filter==='ready')arr=arr.filter(w=>w.quantity>0&&status(w)==='green');if(filter==='past')arr=arr.filter(w=>w.quantity>0&&status(w)==='red');if(filter==='soon')arr=arr.filter(isDrinkSoon);arr=arr.filter(w=>`${w.winery} ${w.name} ${w.region} ${w.country} ${w.type} ${w.color}`.toLowerCase().includes(q));let key=document.getElementById('sort').value;arr.sort((a,b)=>String(key==='end'?a.end:a[key]||'').localeCompare(String(key==='end'?b.end:b[key]||''),undefined,{numeric:true}));const l=document.getElementById('list'),emptyMsg=filter==='ready'?'No wines ready to enjoy.':filter==='past'?'No wines past their drinking window.':filter==='soon'?'No wines are nearing the end of their drinking window.':'';l.innerHTML=emptyMsg&&!arr.length?`<div class="empty-state">${emptyMsg}</div>`:`<div class="table-wrap"><table><thead><tr><th>Wine</th><th>Type</th><th>Region</th><th>In cellar</th><th>Drinking window</th><th>Location</th><th></th></tr></thead><tbody>${arr.map(row).join('')}</tbody></table></div><div class="mobile-list">${arr.map(mobileRow).join('')}</div>`;const suffix=filter==='ready'?' ready to enjoy':filter==='past'?' past their drinking window':filter==='soon'?' to drink soon':'';document.getElementById('countLabel').textContent=`Showing ${arr.length} ${arr.length===1?'wine':'wines'}${suffix}`;document.getElementById('readyBtn')?.classList.toggle('active',filter==='ready');document.getElementById('readyBtn')?.setAttribute('aria-pressed',String(filter==='ready'));document.getElementById('pastWindowBtn')?.classList.toggle('active',filter==='past');document.getElementById('pastWindowBtn')?.setAttribute('aria-pressed',String(filter==='past'));document.getElementById('drinkSoonBtn')?.classList.toggle('active',filter==='soon');document.getElementById('drinkSoonBtn')?.setAttribute('aria-pressed',String(filter==='soon'));document.getElementById('statBottles').textContent=wines.reduce((s,w)=>s+w.quantity,0);document.getElementById('statDrinkSoon').textContent=wines.filter(isDrinkSoon).length;document.getElementById('statReady').textContent=wines.filter(w=>w.quantity>0&&status(w)==='green').length;document.getElementById('statPast').textContent=wines.filter(w=>w.quantity>0&&status(w)==='red').length}
-function row(w){let s=status(w);return `<tr onclick="showDetail('${w.id}')"><td><div class="winecell"><i class="bottle ${w.color}"></i><div><div class="vintage">${escapeHtml(w.vintage||'NV')}</div><div class="wname">${escapeHtml(w.name)}</div><div class="producer">${escapeHtml(w.winery)}</div></div></div></td><td><span class="badge ${w.color}">${escapeHtml(w.type)}</span></td><td><div class="type">${escapeHtml(w.region)}</div><div class="producer">${escapeHtml(w.country)}</div></td><td class="quantity">${w.quantity} <span style="font-weight:400;color:#999">btl</span></td><td class="window"><i class="w-dot ${s}"></i>${fmtDate(w.start)} – ${fmtDate(w.end)}</td><td class="location">${locationText(w)}</td><td class="arrow">›</td></tr>`}function mobileRow(w){let s=status(w);return `<article class="mobile-card" onclick="showDetail('${w.id}')"><i class="bottle ${w.color}"></i><div class="mc-main"><div class="mc-top"><div class="wname">${escapeHtml(w.name)}</div><span class="badge ${w.color}">${escapeHtml(w.type)}</span></div><div class="mc-sub">${escapeHtml(w.vintage||'NV')} · ${escapeHtml(w.winery)} · ${escapeHtml(w.region)}</div><div class="mc-bottom"><span class="window"><i class="w-dot ${s}"></i>${fmtDate(w.start)} – ${fmtDate(w.end)}</span><span class="quantity">${w.quantity} btl &nbsp;›</span></div></div></article>`}document.querySelectorAll('.tab').forEach(t=>t.onclick=()=>{document.querySelector('.tab.active')?.classList.remove('active');t.classList.add('active');filter=t.dataset.filter;render()});
-function showDetail(id){let w=wines.find(x=>String(x.id)===String(id));if(!w)return;activeWine=w;let s=status(w),notes=tastings.filter(t=>String(t.wineId)===String(w.id));document.getElementById('detailPanel').innerHTML=`<div class="panel-head"><div><div class="eyebrow">Cellar record · ${escapeHtml(w.vintage||'NV')}</div><h2>${escapeHtml(w.name)}</h2></div><button class="close" onclick="closeOverlay('detailOverlay')">×</button></div><div class="detail"><div class="detail-title"><i class="bottle ${w.color}"></i><div><h3>${escapeHtml(w.winery)}</h3><div class="producer">${escapeHtml(w.type)} · ${escapeHtml(w.country)}</div></div></div><div class="detail-grid"><div><div class="field-label">Vintage</div><div class="field-value">${escapeHtml(w.vintage||'Non-vintage')}</div></div><div><div class="field-label">Quantity</div><div class="field-value">${w.quantity} bottles</div></div><div><div class="field-label">Wine type</div><div class="field-value">${escapeHtml(w.type)}</div></div><div><div class="field-label">Region / appellation</div><div class="field-value">${escapeHtml(w.region||'—')}</div></div><div><div class="field-label">Country</div><div class="field-value">${escapeHtml(w.country||'—')}</div></div><div><div class="field-label">Source</div><div class="field-value">${escapeHtml(w.source||'—')}</div></div><div><div class="field-label">Cellar location</div><div class="field-value">${locationText(w)}</div></div></div><div class="drinking ${s}"><i class="w-dot ${s}"></i><div><strong>Drinking window &nbsp; ${fmtDate(w.start)} — ${fmtDate(w.end)}</strong><br><span>${s==='green'?'Within its drinking window':s==='yellow'?'Approaching the end of its window':'Past the recommended drinking window'}</span></div></div><div class="notes-block"><h4>Critics’ tasting notes</h4><p>${escapeHtml(w.critics||'No critics notes recorded.')}</p></div><div class="notes-block"><h4>Personal drinking notes ${notes.length?`<span style="font-weight:400;color:#999">· ${notes.length}</span>`:''}</h4>${notes.length?`<div class="personal-list">${notes.map(t=>`<div class="personal-note">${escapeHtml(t.note)}<small>${escapeHtml(t.date)} · ${'★'.repeat(t.stars||0)}${t.buyAgain?' · Buy again':''}</small></div>`).join('')}</div>`:`<p>No personal notes yet. Add one after opening a bottle.</p>`}</div></div><div class="panel-actions"><div style="display:flex;align-items:center;gap:9px"><button class="btn" onclick="openEdit('${w.id}')">Edit wine</button><button class="btn" onclick="openTasting()">＋ Add drinking note</button></div><button class="btn primary" onclick="closeOverlay('detailOverlay')">Done</button></div>`;document.getElementById('detailOverlay').classList.add('show')}
-function closeOverlay(id){document.getElementById(id).classList.remove('show')}function outsideClose(e,id){if(e.target.id===id)closeOverlay(id)}function openAdd(){editingWineId=null;document.getElementById('addForm').reset();document.getElementById('secondLocationWrap').hidden=true;document.querySelector('#addOverlay .panel-head h2').textContent='Add a wine';document.querySelector('#addForm button.primary').textContent='Save wine';document.getElementById('addOverlay').classList.add('show')}function openEdit(id){const w=wines.find(x=>String(x.id)===String(id));if(!w)return;editingWineId=w.id;const f=document.getElementById('addForm');f.elements.vintage.value=w.vintage||'';f.elements.winery.value=w.winery||'';f.elements.name.value=w.name||'';f.elements.type.value=w.type||'';f.elements.color.value=w.color||'red';f.elements.quantity.value=w.quantity??0;f.elements.price.value=w.value||'';f.elements.country.value=w.country||'';f.elements.source.value=w.source||'';f.elements.region.value=w.region||'';f.elements.start.value=w.start||'';f.elements.end.value=w.end||'';f.elements.location.value=w.location||'';f.elements.location2.value=w.location2||'';document.getElementById('secondLocationWrap').hidden=Number(w.quantity)<2;f.elements.critics.value=w.critics||'';document.querySelector('#addOverlay .panel-head h2').textContent='Edit wine';document.querySelector('#addForm button.primary').textContent='Save changes';document.getElementById('addOverlay').classList.add('show')}function scanLabel(e){let f=e.target.files[0];if(f)document.getElementById('scanText').textContent=`${f.name} selected · enter or verify the label details below`}
-document.querySelector('#addForm [name=quantity]').addEventListener('input',e=>{const show=Number(e.target.value)>=2,wrap=document.getElementById('secondLocationWrap');wrap.hidden=!show;if(!show)document.querySelector('#addForm [name=location2]').value=''});document.getElementById('addForm').onsubmit=async e=>{e.preventDefault();let d=Object.fromEntries(new FormData(e.target)),wasEditing=editingWineId!==null;let w=norm({id:wasEditing?editingWineId:crypto.randomUUID(),vintage:d.vintage,winery:d.winery,wine_name:d.name,type:d.type,quantity:d.quantity,country:d.country,source:d.source,region:d.region,drinking_window_start:d.start,drinking_window_end:d.end,location:d.location,location2:Number(d.quantity)>=2?d.location2:'',critics_tasting_notes:d.critics,Price:d.price,'Wine Color':d.color});if(supa){try{const saved=wasEditing?await updateWine(w):await insertWine(w);if(saved?.[0])w=norm(saved[0])}catch(err){toast('Wine not saved: '+err.message);return}}if(wasEditing){const i=wines.findIndex(x=>String(x.id)===String(editingWineId));if(i>=0)wines[i]=w}else wines.push(w);closeOverlay('addOverlay');editingWineId=null;render();if(wasEditing)showDetail(w.id);toast(wasEditing?'Wine updated':'Wine added to your cellar')};
-function openTasting(){if(!activeWine)return;const panel=document.getElementById('detailPanel');panel.innerHTML=`<div class="panel-head"><div><div class="eyebrow">A bottle enjoyed</div><h2>Drinking notes</h2></div><button class="close" onclick="showDetail('${activeWine.id}')">×</button></div><form class="form" id="tastingForm"><div class="form-grid"><div class="span2"><label>Personal notes</label><textarea name="note" required placeholder="What stood out? Who shared it? What did you pair it with?"></textarea></div><div><label>Your rating</label><select name="stars" id="rating"><option value="5">★★★★★ · Exceptional</option><option value="4">★★★★ · Excellent</option><option value="3">★★★ · Good</option><option value="2">★★ · Fair</option><option value="1">★ · Poor</option></select></div><div><label>Date enjoyed</label><input name="date" type="date" value="${new Date().toISOString().slice(0,10)}"></div><div class="span2"><label><input type="checkbox" name="buyAgain" style="width:auto;margin-right:7px">Buy this wine again</label><small style="color:#999">Available for ratings of 4 stars or more.</small></div></div><div class="form-actions"><button type="button" class="btn" onclick="showDetail('${activeWine.id}')">Cancel</button><button class="btn primary">Save tasting</button></div></form>`;document.getElementById('tastingForm').onsubmit=saveTasting}async function saveTasting(e){e.preventDefault();let f=new FormData(e.target),stars=Number(f.get('stars')),t={id:crypto.randomUUID(),wineId:activeWine.id,date:f.get('date'),note:f.get('note'),stars,buyAgain:stars>=4&&!!f.get('buyAgain')};let saveOk=true;if(supa)try{await insertTasting(t)}catch(err){saveOk=false;toast('Database save failed: '+err.message)}tastings.push(t);showDetail(activeWine.id);render();if(saveOk)toast('Tasting note saved')}
-function toast(s){let t=document.getElementById('toast');t.textContent=s;t.classList.add('show');setTimeout(()=>t.classList.remove('show'),2800)}function openSettings(){if(cfg){document.getElementById('sbUrl').value=cfg.url;document.getElementById('sbKey').value=cfg.key;document.getElementById('wineTable').value=cfg.wineTable;document.getElementById('tastingTable').value=cfg.tastingTable}document.getElementById('settingsOverlay').classList.add('show')}
-async function connect(){let url=document.getElementById('sbUrl').value.trim().replace(/\/$/,''),key=document.getElementById('sbKey').value.trim(),wineTable=document.getElementById('wineTable').value.trim()||'Wine2',tastingTable=document.getElementById('tastingTable').value.trim()||'Tastings';if(!url||!key){toast('Enter a project URL and anon key');return}cfg={url,key,wineTable,tastingTable};try{let data=await api(wineTable,'?select=*');wines=data.map(norm);let tastingError='';try{tastings=(await api(tastingTable,'?select=*')).map(t=>({id:t.id,wineId:t['Wine ID']??t.wine_id??'',date:t['Date Drank']??t.date??t.created_at?.slice(0,10),note:t['Personal Notes']??t.note??t.notes??'',stars:Number(t.Rating??t.stars??t.rating??0),buyAgain:!!(t['Buy Again']??t.buy_again??t.buyAgain)}))}catch(err){tastings=[];tastingError=err.message}supa=true;localStorage.setItem('cellarConfig',JSON.stringify(cfg));document.getElementById('syncLabel').textContent=tastingError?'Wine2 connected · Tasting unavailable':'Supabase connected';closeOverlay('settingsOverlay');render();toast(tastingError?`Wine2 connected (${wines.length} rows); Tasting failed: ${tastingError}`:`Connected · ${wines.length} wines loaded`)}catch(err){supa=null;document.getElementById('syncLabel').textContent='Supabase unavailable';toast('Could not connect: '+err.message)}}async function api(table,query,method='GET',body){let r=await fetch(`${cfg.url}/rest/v1/${encodeURIComponent(table)}${query}`,{method,headers:{apikey:cfg.key,Authorization:`Bearer ${cfg.key}`,Accept:'application/json','Content-Type':'application/json',Prefer:'return=representation'},body:body?JSON.stringify(body):undefined});if(!r.ok)throw Error((await r.text()).slice(0,160));return r.json()}function winePayload(w){return {'Winery':w.winery,'Wine Name':w.name,'Vintage':w.vintage||null,'Wine Type':w.type,'Country':w.country||null,'Source':w.source||null,'Region / Appelation':w.region||null,'Quantity':w.quantity,'Price':w.value||null,'Storage Location':w.location||null,'Storage Location 2':w.quantity>=2?(w.location2||null):null,'Drinking Window Start':w.start||null,'Drinking Window End':w.end||null,'Wine Color':w.color,'Industry Decsription':w.critics||null}}async function insertWine(w){return api(cfg.wineTable,'','POST',winePayload(w))}async function updateWine(w){return api(cfg.wineTable,`?id=eq.${encodeURIComponent(w.id)}`,'PATCH',winePayload(w))}async function insertTasting(t){await api(cfg.tastingTable,'','POST',{'Wine ID':t.wineId,'Date Drank':t.date,'Rating':t.stars,'Personal Notes':t.note,'Buy Again':t.buyAgain})}function disconnect(){supa=null;cfg=null;wines=demo.map(x=>({...x}));tastings=[{id:'t1',wineId:'6',date:'2025-11-14',note:'Opened for a birthday dinner. Plush dark fruit, very smooth, paired beautifully with grilled lamb.',stars:5,buyAgain:true}];localStorage.removeItem('cellarConfig');document.getElementById('syncLabel').textContent='Demo cellar';closeOverlay('settingsOverlay');render();toast('Showing demo cellar')};(async()=>{const defaults={url:'https://xtyxzzqiiiivgbuqqntr.supabase.co',key:'sb_publishable_D2pdjC5eBM7AYsjdXt0VGg_7DyuuOn3',wineTable:'Wine2',tastingTable:'Tastings'};let saved=localStorage.getItem('cellarConfig');try{cfg=saved?JSON.parse(saved):defaults;if(cfg.tastingTable==='Tasting')cfg.tastingTable='Tastings';document.getElementById('sbUrl').value=cfg.url;document.getElementById('sbKey').value=cfg.key;document.getElementById('wineTable').value=cfg.wineTable;document.getElementById('tastingTable').value=cfg.tastingTable;render();connect()}catch{}})();
-
-  </script>
-</body>
+      const alias = {
+        vintage: ["vintage", "year"],
+        winery: ["winery", "producer", "producer_name"],
+        name: ["wine_name", "name", "cuvée", "cuvee", "label"],
+        type: ["wine_type", "type", "category"],
+        quantity: ["quantity", "qty", "bottles", "count"],
+        country: ["country"],
+        source: ["source", "purchase_source", "shop"],
+        region: [
+          "region",
+          "appellation",
+          "region_appellation",
+          "region_appelation",
+        ],
+        start: [
+          "drinking_window_start",
+          "drink_from",
+          "start_year",
+          "window_start",
+        ],
+        end: ["drinking_window_end", "drink_through", "end_year", "window_end"],
+        location: [
+          "location",
+          "cellar_location",
+          "bottle_location",
+          "storage_location",
+        ],
+        location2: ["location2", "storage_location_2", "bottle_location_2"],
+        critics: [
+          "critics_tasting_notes",
+          "critic_notes",
+          "tasting_notes",
+          "notes",
+          "industry_decsription",
+        ],
+        value: ["value", "market_value", "price"],
+        color: ["color", "wine_color"],
+      };
+      const fieldKey = (k) =>
+        String(k)
+          .toLowerCase()
+          .replace(/[^a-z0-9]/g, "");
+      const pick = (o, k, d = "") => {
+        const wanted = new Set([...(alias[k] || []), k].map(fieldKey));
+        for (const [name, value] of Object.entries(o))
+          if (
+            wanted.has(fieldKey(name)) &&
+            value !== undefined &&
+            value !== null
+          )
+            return value;
+        return d;
+      };
+      function norm(row) {
+        let w = { ...row };
+        for (const k of Object.keys(alias))
+          w[k] = pick(row, k, k === "quantity" ? 0 : "");
+        w.id = row.id ?? crypto.randomUUID();
+        w.vintage = Number(w.vintage) || "";
+        w.quantity = Number(w.quantity) || 0;
+        w.start = Number(w.start) || 0;
+        w.end = Number(w.end) || 0;
+        w.value = Number(w.value) || 0;
+        w.type = String(w.type || "Red");
+        const fortRe =
+          /fortif|port|cognac|brandy|sherry|madeira|amber|spirit|whisk|rum|gin|vodka|tequila|liqueur|dessert/i;
+        w.color = String(
+          w.color ||
+            (fortRe.test(`${w.type} ${w.name}`)
+              ? "fortified"
+              : /white|sparkling/i.test(w.type)
+                ? "white"
+                : /ros/i.test(w.type)
+                  ? "rose"
+                  : "red"),
+        ).toLowerCase();
+        w.color = fortRe.test(w.color)
+          ? "fortified"
+          : /ros/.test(w.color)
+            ? "rose"
+            : /white|yellow/.test(w.color)
+              ? "white"
+              : "red";
+        w.location2 = String(w.location2 || "");
+        return w;
+      }
+      function locationText(w) {
+        return (
+          [w.location, w.quantity >= 2 ? w.location2 : ""]
+            .filter(Boolean)
+            .map(escapeHtml)
+            .join(" · ") || "—"
+        );
+      }
+      const RACK_COLS = ["A", "B", "C", "D", "E"],
+        RACK_ROW_START = 6,
+        RACK_ROW_END = 20;
+      let lastRackSlots = new Map(),
+        lastFloorItems = [];
+      function parseSlots(text) {
+        const slots = [];
+        const re = /\b([A-Ea-e])[-\s]?0?([1-9]|1\d|2[0-2])\b/g;
+        let m;
+        while ((m = re.exec(String(text || ""))) !== null) {
+          const rowNum = Number(m[2]);
+          if (rowNum < RACK_ROW_START || rowNum > RACK_ROW_END) continue;
+          const code = m[1].toUpperCase() + rowNum;
+          if (!slots.includes(code)) slots.push(code);
+        }
+        return slots;
+      }
+      function wineSlots(w) {
+        const raw = [w.location, w.quantity >= 2 ? w.location2 : ""]
+          .filter(Boolean)
+          .join(" ");
+        return parseSlots(raw);
+      }
+      function openAddAt(slot) {
+        openAdd();
+        const f = document.getElementById("addForm");
+        if (f?.elements?.location) f.elements.location.value = slot;
+      }
+      function showSlotPicker(code) {
+        const items = lastRackSlots.get(code) || [];
+        if (!items.length) {
+          openAddAt(code);
+          return;
+        }
+        if (items.length === 1) {
+          showDetail(items[0].id);
+          return;
+        }
+        document.getElementById("detailPanel").innerHTML =
+          `<div class="panel-head"><div><div class="eyebrow">Cellar slot · ${escapeHtml(code)}</div><h2>${items.length} wines in ${escapeHtml(code)}</h2></div><button class="close" onclick="closeOverlay('detailOverlay')">×</button></div><div class="detail"><div class="personal-list">${items.map((w) => `<button type="button" class="unmapped-chip" style="width:100%;justify-content:space-between;padding:12px 14px" onclick="showDetail('${w.id}')"><span style="display:flex;align-items:center;gap:10px"><i class="w-dot ${status(w)}"></i><span style="text-align:left"><strong style="display:block;font-size:13px">${escapeHtml(w.name)}</strong><span>${escapeHtml(w.vintage || "NV")} · ${escapeHtml(w.winery)}</span></span></span><span>${w.quantity} btl &nbsp;›</span></button>`).join("")}</div></div><div class="panel-actions"><button class="btn" onclick="openAddAt('${code}')">＋ Add another wine</button><button class="btn primary" onclick="closeOverlay('detailOverlay')">Done</button></div>`;
+        document.getElementById("detailOverlay").classList.add("show");
+      }
+      function showFloorModal() {
+        const items = [...lastFloorItems].sort((a, b) =>
+          String(a.winery || "").localeCompare(String(b.winery || "")),
+        );
+        const body = items.length
+          ? `<div class="floor-table-wrap"><table><thead><tr><th>Drink</th><th>Type</th><th>Qty</th><th>Drinking window</th><th>Location</th><th></th></tr></thead><tbody>${items
+              .map((w) => {
+                const s = status(w);
+                return `<tr onclick="showDetail('${w.id}')"><td><div class="winecell"><i class="bottle ${w.color}"></i><div><div class="vintage">${escapeHtml(w.vintage || "NV")}</div><div class="wname">${escapeHtml(w.name)}</div><div class="producer">${escapeHtml(w.winery)}</div></div></div></td><td><span class="badge ${w.color}">${escapeHtml(w.type)}</span></td><td class="quantity">${w.quantity} <span style="font-weight:400;color:#999">btl</span></td><td class="window"><i class="w-dot ${s}"></i>${fmtDate(w.start)} – ${fmtDate(w.end)}</td><td class="location">${escapeHtml(w.location || "No location")}</td><td class="arrow">›</td></tr>`;
+              })
+              .join("")}</tbody></table></div>`
+          : `<div class="empty-state">No drinks currently stored on the floor.</div>`;
+        const totalBottles = items.reduce(
+          (sum, w) => sum + Number(w.quantity || 0),
+          0,
+        );
+        document.getElementById("detailPanel").innerHTML =
+          `<div class="panel-head"><div><div class="eyebrow">Open storage · ${totalBottles} ${totalBottles === 1 ? "bottle" : "bottles"}</div><h2>Floor</h2></div><button class="close" onclick="closeOverlay('detailOverlay')">×</button></div><div class="detail">${body}</div><div class="panel-actions"><button class="btn" onclick="openAddAt('Floor')">＋ Add to floor</button><button class="btn primary" onclick="closeOverlay('detailOverlay')">Done</button></div>`;
+        document.getElementById("detailOverlay").classList.add("show");
+      }
+      function renderRackMap(q) {
+        const slots = new Map(),
+          unmapped = [];
+        for (const w of wines) {
+          if (Number(w.quantity) <= 0) continue;
+          const found = wineSlots(w);
+          if (!found.length) {
+            unmapped.push(w);
+            continue;
+          }
+          for (const code of found) {
+            if (!slots.has(code)) slots.set(code, []);
+            const list = slots.get(code);
+            if (!list.some((x) => String(x.id) === String(w.id))) list.push(w);
+          }
+        }
+        lastRackSlots = slots;
+        lastFloorItems = unmapped;
+        const hasFilter = !!(q || statFilter),
+          matchesStat = (w) =>
+            !statFilter ||
+            (statFilter === "ready"
+              ? w.quantity > 0 && status(w) === "green"
+              : statFilter === "past"
+                ? w.quantity > 0 && status(w) === "red"
+                : isDrinkSoon(w)),
+          matches = (w) =>
+            matchesStat(w) &&
+            (!q ||
+              `${w.winery} ${w.name} ${w.region} ${w.country} ${w.type} ${w.color} ${w.location} ${w.location2}`
+                .toLowerCase()
+                .includes(q));
+        const totalSlots = RACK_COLS.length * (RACK_ROW_END - RACK_ROW_START + 1),
+          occupiedCount = slots.size,
+          emptyCount = totalSlots - occupiedCount;
+        let matchSlotCount = 0;
+        let cells = `<div></div>${RACK_COLS.map((c) => `<div class="rack-col-head">${c}</div>`).join("")}`;
+        for (let r = RACK_ROW_START; r <= RACK_ROW_END; r++) {
+          cells += `<div class="rack-row-num">${r}</div>`;
+          for (const c of RACK_COLS) {
+            const code = c + r,
+              items = slots.get(code) || [];
+            if (!items.length) {
+              cells += `<button type="button" class="rack-slot empty${hasFilter ? " dim" : ""}" aria-label="Empty slot ${code}, add a wine" title="Slot ${code} is empty — click to add a wine" onclick="openAddAt('${code}')"></button>`;
+              continue;
+            }
+            const lead = items[0],
+              isMatch = items.some(matches);
+            if (hasFilter && isMatch) matchSlotCount++;
+            const tip = items
+              .map(
+                (w) =>
+                  `${w.vintage || "NV"} ${w.name} — ${w.winery} (${w.quantity} btl)`,
+              )
+              .join("\n");
+            cells += `<button type="button" class="rack-slot occupied ${lead.color}${hasFilter ? (isMatch ? " match" : " dim") : ""}" aria-label="Slot ${code}: ${escapeHtml(lead.color)} wine" title="${escapeHtml(code + ": " + tip)}" onclick="showSlotPicker('${code}')"><span class="bottle-cap ${lead.color}"></span>${items.length > 1 ? `<span class="rack-multi">${items.length}</span>` : ""}</button>`;
+          }
+        }
+        const floorBottles = unmapped.reduce(
+            (sum, w) => sum + Number(w.quantity || 0),
+            0,
+          ),
+          floorMatch = unmapped.some(matches);
+        const MAX_FLOOR_BOTTLES = 20,
+          shelfItems = [];
+        for (const w of unmapped) {
+          const qty = Math.max(0, Math.round(Number(w.quantity) || 0));
+          for (let i = 0; i < qty && shelfItems.length < MAX_FLOOR_BOTTLES; i++) {
+            shelfItems.push(w);
+          }
+        }
+        const floorShapes = [
+            "shape-bordeaux",
+            "shape-burgundy",
+            "shape-champagne",
+            "shape-flute",
+          ],
+          floorLabels = [
+            "label-classic",
+            "label-dark",
+            "label-stripe",
+            "label-oval",
+            "label-split",
+          ],
+          floorCaps = [
+            "cap-gold",
+            "cap-silver",
+            "cap-crimson",
+            "cap-slate",
+            "cap-cream",
+            "cap-copper",
+          ];
+        const hashWine = (w) => {
+          const key = `${w.winery}|${w.name}|${w.vintage}|${w.type}`.toLowerCase();
+          let h = 2166136261;
+          for (let i = 0; i < key.length; i++) {
+            h ^= key.charCodeAt(i);
+            h = Math.imul(h, 16777619);
+          }
+          return h >>> 0;
+        };
+        const floorVariant = (w) => {
+          const h = hashWine(w);
+          const isFort = w.color === "fortified";
+          const shape = isFort ? "" : floorShapes[h % floorShapes.length];
+          const label = floorLabels[(h >>> 4) % floorLabels.length];
+          const cap = floorCaps[(h >>> 9) % floorCaps.length];
+          const height = isFort
+            ? 46 + ((h >>> 14) % 9)
+            : 58 + ((h >>> 14) % 11);
+          return {
+            cls: `${shape} ${label} ${cap}`.trim(),
+            style: `height:${height}px`,
+          };
+        };
+        const shelfOverflow = Math.max(0, floorBottles - shelfItems.length);
+        const shelfHtml = `<div class="floor-shelf" aria-hidden="true">${shelfItems
+          .map((w) => {
+            const v = floorVariant(w);
+            return `<i class="floor-bottle ${w.color} ${v.cls}" style="${v.style}" title="${escapeHtml(w.name)}"></i>`;
+          })
+          .join("")}${shelfOverflow ? `<span class="floor-more">+${shelfOverflow}</span>` : ""}</div>`;
+        const floorTip = unmapped.length
+          ? `Floor: ${floorBottles} ${floorBottles === 1 ? "bottle" : "bottles"} across ${unmapped.length} ${unmapped.length === 1 ? "drink" : "drinks"} — click to view table`
+          : "Floor is empty — click to view or add a drink";
+        const floorHtml = `<button type="button" class="floor-zone${hasFilter ? (floorMatch ? " match" : " dim") : ""}" aria-label="${escapeHtml(floorTip)}" title="${escapeHtml(floorTip)}" onclick="showFloorModal()">${shelfHtml}</button>`;
+        const filterLabel =
+          statFilter === "ready"
+            ? "ready to enjoy"
+            : statFilter === "past"
+              ? "past their window"
+              : statFilter === "soon"
+                ? "drink soon"
+                : "";
+        document.getElementById("list").innerHTML =
+          `<div class="rack-wrap"><div class="rack-head"><div class="rack-summary"><strong>${occupiedCount}</strong> of ${totalSlots} slots occupied · <strong>${emptyCount}</strong> open${unmapped.length ? ` · <strong>${floorBottles}</strong> on floor` : ""}</div><div class="rack-legend"><span class="legend-item"><i class="legend-swatch red"></i>Red</span><span class="legend-item"><i class="legend-swatch white"></i>White</span><span class="legend-item"><i class="legend-swatch rose"></i>Rosé</span><span class="legend-item"><i class="legend-swatch fortified"></i>Fortified</span><span class="legend-item"><i class="legend-swatch empty"></i>Empty</span></div></div><div class="cellar-room"><div class="cellar-sconce" aria-hidden="true"></div><div class="rack-cabinet"><div class="rack-plaque">Roonbgl Cellar</div><div class="rack-grid">${cells}</div></div>${floorHtml}</div></div>`;
+        document.getElementById("countLabel").textContent = hasFilter
+          ? `Showing ${matchSlotCount} matching ${matchSlotCount === 1 ? "slot" : "slots"}${filterLabel ? ` · ${filterLabel}` : ""}`
+          : `Showing ${occupiedCount} / ${totalSlots} slots occupied${unmapped.length ? ` · ${unmapped.length} on floor` : ""}`;
+      }
+      function priceRating(value) {
+        const p = Number(value);
+        if (!Number.isFinite(p) || p <= 0) return "—";
+        return "$".repeat(
+          p <= 25
+            ? 1
+            : p <= 50
+              ? 2
+              : p <= 100
+                ? 3
+                : p <= 200
+                  ? 4
+                  : p <= 500
+                    ? 5
+                    : 6,
+        );
+      }
+      function status(w) {
+        let y = new Date().getFullYear(),
+          start = Number(w.start),
+          end = Number(w.end);
+        if (!start || !end) return "green";
+        if (y < start) return "yellow";
+        if (y > end) return "red";
+        return y >= end - 2 ? "yellow" : "green";
+      }
+      function isDrinkSoon(w) {
+        const y = new Date().getFullYear(),
+          start = Number(w.start),
+          end = Number(w.end);
+        return (
+          Number(w.quantity) > 0 &&
+          !!start &&
+          !!end &&
+          y >= start &&
+          y <= end &&
+          y >= end - 2
+        );
+      }
+      function fmtDate(y) {
+        return y ? String(y) : "—";
+      }
+      function escapeHtml(s) {
+        return String(s ?? "").replace(
+          /[&<>"']/g,
+          (c) =>
+            ({
+              "&": "&amp;",
+              "<": "&lt;",
+              ">": "&gt;",
+              '"': "&quot;",
+              "'": "&#39;",
+            })[c],
+        );
+      }
+      function toggleStatFilter(target) {
+        if (filter === "map") {
+          statFilter = statFilter === target ? "" : target;
+          render();
+          document
+            .querySelector(".toolbar")
+            ?.scrollIntoView({ behavior: "smooth", block: "nearest" });
+          return;
+        }
+        statFilter = "";
+        if (filter === target) {
+          filter = "cellar";
+          document
+            .querySelector('.tab[data-filter="cellar"]')
+            ?.classList.add("active");
+        } else {
+          filter = target;
+          document.querySelector(".tab.active")?.classList.remove("active");
+        }
+        render();
+        document
+          .querySelector(".toolbar")
+          ?.scrollIntoView({ behavior: "smooth", block: "nearest" });
+      }
+      function render() {
+        let q = document.getElementById("search").value.toLowerCase(),
+          arr = [...wines];
+        const sortEl = document.getElementById("sort");
+        if (sortEl) sortEl.style.display = filter === "map" ? "none" : "";
+        const activeStat = filter === "map" ? statFilter : filter;
+        document
+          .getElementById("readyBtn")
+          ?.classList.toggle("active", activeStat === "ready");
+        document
+          .getElementById("readyBtn")
+          ?.setAttribute("aria-pressed", String(activeStat === "ready"));
+        document
+          .getElementById("pastWindowBtn")
+          ?.classList.toggle("active", activeStat === "past");
+        document
+          .getElementById("pastWindowBtn")
+          ?.setAttribute("aria-pressed", String(activeStat === "past"));
+        document
+          .getElementById("drinkSoonBtn")
+          ?.classList.toggle("active", activeStat === "soon");
+        document
+          .getElementById("drinkSoonBtn")
+          ?.setAttribute("aria-pressed", String(activeStat === "soon"));
+        document.getElementById("statBottles").textContent = wines.reduce(
+          (s, w) => s + w.quantity,
+          0,
+        );
+        document.getElementById("statDrinkSoon").textContent =
+          wines.filter(isDrinkSoon).length;
+        document.getElementById("statReady").textContent = wines.filter(
+          (w) => w.quantity > 0 && status(w) === "green",
+        ).length;
+        document.getElementById("statPast").textContent = wines.filter(
+          (w) => w.quantity > 0 && status(w) === "red",
+        ).length;
+        if (filter === "map") {
+          renderRackMap(q);
+          return;
+        }
+        if (filter === "cellar")
+          arr = arr.filter(
+            (w) =>
+              Number(w.quantity) >= 1 &&
+              !!(
+                String(w.location || "").trim() ||
+                String(w.location2 || "").trim()
+              ),
+          );
+        if (filter === "history")
+          arr = arr.filter(
+            (w) =>
+              w.quantity <= 0 ||
+              tastings.some((t) => String(t.wineId) === String(w.id)),
+          );
+        if (filter === "ready")
+          arr = arr.filter((w) => w.quantity > 0 && status(w) === "green");
+        if (filter === "past")
+          arr = arr.filter((w) => w.quantity > 0 && status(w) === "red");
+        if (filter === "soon") arr = arr.filter(isDrinkSoon);
+        arr = arr.filter((w) =>
+          `${w.winery} ${w.name} ${w.region} ${w.country} ${w.type} ${w.color}`
+            .toLowerCase()
+            .includes(q),
+        );
+        let key = document.getElementById("sort").value;
+        arr.sort((a, b) =>
+          String(key === "end" ? a.end : a[key] || "").localeCompare(
+            String(key === "end" ? b.end : b[key] || ""),
+            undefined,
+            { numeric: true },
+          ),
+        );
+        const l = document.getElementById("list"),
+          emptyMsg =
+            filter === "ready"
+              ? "No wines ready to enjoy."
+              : filter === "past"
+                ? "No wines past their drinking window."
+                : filter === "soon"
+                  ? "No wines are nearing the end of their drinking window."
+                  : "";
+        l.innerHTML =
+          emptyMsg && !arr.length
+            ? `<div class="empty-state">${emptyMsg}</div>`
+            : `<div class="table-wrap"><table><thead><tr><th>Wine</th><th>Type</th><th>Region</th><th>In cellar</th><th>Drinking window</th><th>Location</th><th></th></tr></thead><tbody>${arr.map(row).join("")}</tbody></table></div><div class="mobile-list">${arr.map(mobileRow).join("")}</div>`;
+        const suffix =
+          filter === "ready"
+            ? " ready to enjoy"
+            : filter === "past"
+              ? " past their drinking window"
+              : filter === "soon"
+                ? " to drink soon"
+                : "";
+        document.getElementById("countLabel").textContent =
+          `Showing ${arr.length} ${arr.length === 1 ? "wine" : "wines"}${suffix}`;
+      }
+      function row(w) {
+        let s = status(w);
+        return `<tr onclick="showDetail('${w.id}')"><td><div class="winecell"><i class="bottle ${w.color}"></i><div><div class="vintage">${escapeHtml(w.vintage || "NV")}</div><div class="wname">${escapeHtml(w.name)}</div><div class="producer">${escapeHtml(w.winery)}</div></div></div></td><td><span class="badge ${w.color}">${escapeHtml(w.type)}</span></td><td><div class="type">${escapeHtml(w.region)}</div><div class="producer">${escapeHtml(w.country)}</div></td><td class="quantity">${w.quantity} <span style="font-weight:400;color:#999">btl</span></td><td class="window"><i class="w-dot ${s}"></i>${fmtDate(w.start)} – ${fmtDate(w.end)}</td><td class="location">${locationText(w)}</td><td class="arrow">›</td></tr>`;
+      }
+      function mobileRow(w) {
+        let s = status(w);
+        return `<article class="mobile-card" onclick="showDetail('${w.id}')"><i class="bottle ${w.color}"></i><div class="mc-main"><div class="mc-top"><div class="wname">${escapeHtml(w.name)}</div><span class="badge ${w.color}">${escapeHtml(w.type)}</span></div><div class="mc-sub">${escapeHtml(w.vintage || "NV")} · ${escapeHtml(w.winery)} · ${escapeHtml(w.region)}</div><div class="mc-bottom"><span class="window"><i class="w-dot ${s}"></i>${fmtDate(w.start)} – ${fmtDate(w.end)}</span><span class="quantity">${w.quantity} btl &nbsp;›</span></div></div></article>`;
+      }
+      document.querySelectorAll(".tab").forEach(
+        (t) =>
+          (t.onclick = () => {
+            document.querySelector(".tab.active")?.classList.remove("active");
+            t.classList.add("active");
+            filter = t.dataset.filter;
+            statFilter = "";
+            render();
+          }),
+      );
+      function showDetail(id) {
+        let w = wines.find((x) => String(x.id) === String(id));
+        if (!w) return;
+        activeWine = w;
+        let s = status(w),
+          notes = tastings.filter((t) => String(t.wineId) === String(w.id));
+        document.getElementById("detailPanel").innerHTML =
+          `<div class="panel-head"><div><div class="eyebrow">Cellar record · ${escapeHtml(w.vintage || "NV")}</div><h2>${escapeHtml(w.name)}</h2></div><button class="close" onclick="closeOverlay('detailOverlay')">×</button></div><div class="detail"><div class="detail-title"><i class="bottle ${w.color}"></i><div><h3>${escapeHtml(w.winery)}</h3><div class="producer">${escapeHtml(w.type)} · ${escapeHtml(w.country)}</div></div></div><div class="detail-grid"><div><div class="field-label">Vintage</div><div class="field-value">${escapeHtml(w.vintage || "Non-vintage")}</div></div><div><div class="field-label">Quantity</div><div class="field-value">${w.quantity} bottles</div></div><div><div class="field-label">Price</div><div class="field-value">${priceRating(w.value)}</div></div><div><div class="field-label">Wine type</div><div class="field-value">${escapeHtml(w.type)}</div></div><div><div class="field-label">Region / appellation</div><div class="field-value">${escapeHtml(w.region || "—")}</div></div><div><div class="field-label">Country</div><div class="field-value">${escapeHtml(w.country || "—")}</div></div><div><div class="field-label">Source</div><div class="field-value">${escapeHtml(w.source || "—")}</div></div><div><div class="field-label">Cellar location</div><div class="field-value">${locationText(w)}</div></div></div><div class="drinking ${s}"><i class="w-dot ${s}"></i><div><strong>Drinking window &nbsp; ${fmtDate(w.start)} — ${fmtDate(w.end)}</strong><br><span>${s === "green" ? "Within its drinking window" : s === "yellow" ? "Approaching the end of its window" : "Past the recommended drinking window"}</span></div></div><div class="notes-block"><h4>Critics’ tasting notes</h4><p>${escapeHtml(w.critics || "No critics notes recorded.")}</p></div><div class="notes-block"><h4>Personal drinking notes ${notes.length ? `<span style="font-weight:400;color:#999">· ${notes.length}</span>` : ""}</h4>${notes.length ? `<div class="personal-list">${notes.map((t) => `<div class="personal-note">${t.note ? escapeHtml(t.note) : '<em style="color:var(--muted)">No written note</em>'}<small>${t.reviewer ? `${escapeHtml(t.reviewer)} · ` : ""}${escapeHtml(t.date)} · ${t.stars ? "★".repeat(t.stars) : "Not rated"}${t.buyAgain ? " · Buy again" : ""}</small></div>`).join("")}</div>` : `<p>No personal notes yet. Add one after opening a bottle.</p>`}</div></div><div class="panel-actions"><div style="display:flex;align-items:center;gap:9px"><button class="btn" onclick="openEdit('${w.id}')">Edit wine</button><button class="btn" onclick="openTasting()">＋ Add drinking note</button></div><button class="btn primary" onclick="closeOverlay('detailOverlay')">Done</button></div>`;
+        document.getElementById("detailOverlay").classList.add("show");
+      }
+      function closeOverlay(id) {
+        document.getElementById(id).classList.remove("show");
+      }
+      function outsideClose(e, id) {
+        if (e.target.id === id) closeOverlay(id);
+      }
+      function openAdd() {
+        editingWineId = null;
+        document.getElementById("addForm").reset();
+        document.getElementById("secondLocationWrap").hidden = true;
+        document.querySelector("#addOverlay .panel-head h2").textContent =
+          "Add a wine";
+        document.querySelector("#addForm button.primary").textContent =
+          "Save wine";
+        document.getElementById("addOverlay").classList.add("show");
+      }
+      function openEdit(id) {
+        const w = wines.find((x) => String(x.id) === String(id));
+        if (!w) return;
+        editingWineId = w.id;
+        const f = document.getElementById("addForm");
+        f.elements.vintage.value = w.vintage || "";
+        f.elements.winery.value = w.winery || "";
+        f.elements.name.value = w.name || "";
+        f.elements.type.value = w.type || "";
+        f.elements.color.value = w.color || "red";
+        f.elements.quantity.value = w.quantity ?? 0;
+        f.elements.price.value = w.value || "";
+        f.elements.country.value = w.country || "";
+        f.elements.source.value = w.source || "";
+        f.elements.region.value = w.region || "";
+        f.elements.start.value = w.start || "";
+        f.elements.end.value = w.end || "";
+        f.elements.location.value = w.location || "";
+        f.elements.location2.value = w.location2 || "";
+        document.getElementById("secondLocationWrap").hidden =
+          Number(w.quantity) < 2;
+        f.elements.critics.value = w.critics || "";
+        document.querySelector("#addOverlay .panel-head h2").textContent =
+          "Edit wine";
+        document.querySelector("#addForm button.primary").textContent =
+          "Save changes";
+        document.getElementById("addOverlay").classList.add("show");
+      }
+      function scanLabel(e) {
+        let f = e.target.files[0];
+        if (f)
+          document.getElementById("scanText").textContent =
+            `${f.name} selected · enter or verify the label details below`;
+      }
+      document
+        .querySelector("#addForm [name=quantity]")
+        .addEventListener("input", (e) => {
+          const show = Number(e.target.value) >= 2,
+            wrap = document.getElementById("secondLocationWrap");
+          wrap.hidden = !show;
+          if (!show)
+            document.querySelector("#addForm [name=location2]").value = "";
+        });
+      document.getElementById("addForm").onsubmit = async (e) => {
+        e.preventDefault();
+        let d = Object.fromEntries(new FormData(e.target)),
+          wasEditing = editingWineId !== null;
+        let w = norm({
+          id: wasEditing ? editingWineId : crypto.randomUUID(),
+          vintage: d.vintage,
+          winery: d.winery,
+          wine_name: d.name,
+          type: d.type,
+          quantity: d.quantity,
+          country: d.country,
+          source: d.source,
+          region: d.region,
+          drinking_window_start: d.start,
+          drinking_window_end: d.end,
+          location: d.location,
+          location2: Number(d.quantity) >= 2 ? d.location2 : "",
+          critics_tasting_notes: d.critics,
+          Price: d.price,
+          "Wine Color": d.color,
+        });
+        if (supa) {
+          try {
+            const saved = wasEditing
+              ? await updateWine(w)
+              : await insertWine(w);
+            if (saved?.[0]) w = norm(saved[0]);
+          } catch (err) {
+            toast("Wine not saved: " + err.message);
+            return;
+          }
+        }
+        if (wasEditing) {
+          const i = wines.findIndex(
+            (x) => String(x.id) === String(editingWineId),
+          );
+          if (i >= 0) wines[i] = w;
+        } else wines.push(w);
+        closeOverlay("addOverlay");
+        editingWineId = null;
+        render();
+        if (wasEditing) showDetail(w.id);
+        toast(wasEditing ? "Wine updated" : "Wine added to your cellar");
+      };
+      function openTasting() {
+        if (!activeWine) return;
+        const panel = document.getElementById("detailPanel");
+        panel.innerHTML = `<div class="panel-head"><div><div class="eyebrow">A bottle enjoyed</div><h2>Drinking notes</h2></div><button class="close" onclick="showDetail('${activeWine.id}')">×</button></div><form class="form" id="tastingForm"><div class="form-grid"><div class="span2"><label>Your name</label><input name="reviewer" required placeholder="e.g. Mark"></div><div class="span2"><label>Personal notes (optional)</label><textarea name="note" placeholder="What stood out? Who shared it? What did you pair it with?"></textarea></div><div><label>Your rating</label><select name="stars" id="rating"><option value="" selected>Not rated yet</option><option value="5">★★★★★ · Exceptional</option><option value="4">★★★★ · Excellent</option><option value="3">★★★ · Good</option><option value="2">★★ · Fair</option><option value="1">★ · Poor</option></select></div><div><label>Date enjoyed</label><input name="date" type="date" value="${new Date().toISOString().slice(0, 10)}"></div><div class="span2"><label><input type="checkbox" name="buyAgain" style="width:auto;margin-right:7px">Buy this wine again</label><small style="color:#999">Available for ratings of 4 stars or more.</small></div></div><div class="form-actions"><button type="button" class="btn" onclick="showDetail('${activeWine.id}')">Cancel</button><button class="btn primary">Save tasting</button></div></form>`;
+        document.getElementById("tastingForm").onsubmit = saveTasting;
+      }
+      async function saveTasting(e) {
+        e.preventDefault();
+        let f = new FormData(e.target),
+          stars = f.get("stars") ? Number(f.get("stars")) : 0,
+          reviewer = String(f.get("reviewer") || "").trim(),
+          t = {
+            id: crypto.randomUUID(),
+            wineId: activeWine.id,
+            date: f.get("date"),
+            note: String(f.get("note") || "").trim(),
+            reviewer,
+            stars,
+            buyAgain: stars >= 4 && !!f.get("buyAgain"),
+          };
+        let saveOk = true;
+        if (supa)
+          try {
+            await insertTasting(t);
+          } catch (err) {
+            saveOk = false;
+            toast("Database save failed: " + err.message);
+          }
+        tastings.push(t);
+        showDetail(activeWine.id);
+        render();
+        if (saveOk) toast("Tasting note saved");
+      }
+      function toast(s) {
+        let t = document.getElementById("toast");
+        t.textContent = s;
+        t.classList.add("show");
+        setTimeout(() => t.classList.remove("show"), 2800);
+      }
+      function openSettings() {
+        if (cfg) {
+          document.getElementById("sbUrl").value = cfg.url;
+          document.getElementById("sbKey").value = cfg.key;
+          document.getElementById("wineTable").value = cfg.wineTable;
+          document.getElementById("tastingTable").value = cfg.tastingTable;
+        }
+        document.getElementById("settingsOverlay").classList.add("show");
+      }
+      async function connect() {
+        let url = document
+            .getElementById("sbUrl")
+            .value.trim()
+            .replace(/\/$/, ""),
+          key = document.getElementById("sbKey").value.trim(),
+          wineTable =
+            document.getElementById("wineTable").value.trim() || "Wine2",
+          tastingTable =
+            document.getElementById("tastingTable").value.trim() || "Tastings";
+        if (!url || !key) {
+          toast("Enter a project URL and anon key");
+          return;
+        }
+        cfg = { url, key, wineTable, tastingTable };
+        try {
+          let data = await api(wineTable, "?select=*");
+          wines = data.map(norm);
+          let tastingError = "";
+          try {
+            tastings = (await api(tastingTable, "?select=*")).map((t) => ({
+              id: t.id,
+              wineId: t["Wine ID"] ?? t.wine_id ?? "",
+              date: t["Date Drank"] ?? t.date ?? t.created_at?.slice(0, 10),
+              note: t["Personal Notes"] ?? t.note ?? t.notes ?? "",
+              reviewer:
+                t.reviewer_name ?? t["Reviewer Name"] ?? t.reviewer ?? "",
+              stars: Number(t.Rating ?? t.stars ?? t.rating ?? 0),
+              buyAgain: !!(t["Buy Again"] ?? t.buy_again ?? t.buyAgain),
+            }));
+          } catch (err) {
+            tastings = [];
+            tastingError = err.message;
+          }
+          supa = true;
+          localStorage.setItem("cellarConfig", JSON.stringify(cfg));
+          document.getElementById("syncLabel").textContent = tastingError
+            ? "Wine2 connected · Tasting unavailable"
+            : "Supabase connected";
+          closeOverlay("settingsOverlay");
+          render();
+          toast(
+            tastingError
+              ? `Wine2 connected (${wines.length} rows); Tasting failed: ${tastingError}`
+              : `Connected · ${wines.length} wines loaded`,
+          );
+        } catch (err) {
+          supa = null;
+          document.getElementById("syncLabel").textContent =
+            "Supabase unavailable";
+          toast("Could not connect: " + err.message);
+        }
+      }
+      async function api(table, query, method = "GET", body) {
+        let r = await fetch(
+          `${cfg.url}/rest/v1/${encodeURIComponent(table)}${query}`,
+          {
+            method,
+            headers: {
+              apikey: cfg.key,
+              Authorization: `Bearer ${cfg.key}`,
+              Accept: "application/json",
+              "Content-Type": "application/json",
+              Prefer: "return=representation",
+            },
+            body: body ? JSON.stringify(body) : undefined,
+          },
+        );
+        if (!r.ok) throw Error((await r.text()).slice(0, 160));
+        return r.json();
+      }
+      function winePayload(w) {
+        return {
+          Winery: w.winery,
+          "Wine Name": w.name,
+          Vintage: w.vintage || null,
+          "Wine Type": w.type,
+          Country: w.country || null,
+          Source: w.source || null,
+          "Region / Appelation": w.region || null,
+          Quantity: w.quantity,
+          Price: w.value || null,
+          "Storage Location": w.location || null,
+          "Storage Location 2": w.quantity >= 2 ? w.location2 || null : null,
+          "Drinking Window Start": w.start || null,
+          "Drinking Window End": w.end || null,
+          "Wine Color": w.color,
+          "Industry Decsription": w.critics || null,
+        };
+      }
+      async function insertWine(w) {
+        return api(cfg.wineTable, "", "POST", winePayload(w));
+      }
+      async function updateWine(w) {
+        return api(
+          cfg.wineTable,
+          `?id=eq.${encodeURIComponent(w.id)}`,
+          "PATCH",
+          winePayload(w),
+        );
+      }
+      async function insertTasting(t) {
+        await api(cfg.tastingTable, "", "POST", {
+          "Wine ID": t.wineId,
+          "Date Drank": t.date,
+          Rating: t.stars || null,
+          "Personal Notes": t.note,
+          reviewer_name: t.reviewer || null,
+          "Buy Again": t.buyAgain,
+        });
+      }
+      function disconnect() {
+        supa = null;
+        cfg = null;
+        wines = demo.map((x) => ({ ...x }));
+        tastings = [
+          {
+            id: "t1",
+            wineId: "6",
+            date: "2025-11-14",
+            note: "Opened for a birthday dinner. Plush dark fruit, very smooth, paired beautifully with grilled lamb.",
+            stars: 5,
+            buyAgain: true,
+          },
+        ];
+        localStorage.removeItem("cellarConfig");
+        document.getElementById("syncLabel").textContent = "Demo cellar";
+        closeOverlay("settingsOverlay");
+        render();
+        toast("Showing demo cellar");
+      }
+      (async () => {
+        const defaults = {
+          url: "https://xtyxzzqiiiivgbuqqntr.supabase.co",
+          key: "sb_publishable_D2pdjC5eBM7AYsjdXt0VGg_7DyuuOn3",
+          wineTable: "Wine2",
+          tastingTable: "Tastings",
+        };
+        let saved = localStorage.getItem("cellarConfig");
+        try {
+          cfg = saved ? JSON.parse(saved) : defaults;
+          if (cfg.tastingTable === "Tasting") cfg.tastingTable = "Tastings";
+          document.getElementById("sbUrl").value = cfg.url;
+          document.getElementById("sbKey").value = cfg.key;
+          document.getElementById("wineTable").value = cfg.wineTable;
+          document.getElementById("tastingTable").value = cfg.tastingTable;
+          render();
+          connect();
+        } catch {}
+      })();
+    </script>
+  </body>
 </html>
